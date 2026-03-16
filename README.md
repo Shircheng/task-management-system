@@ -1,93 +1,247 @@
-# task-management-system
+# Task Management System
 
+A backend REST API for managing tasks built with Spring Boot, Apache Kafka, and MongoDB.
 
+---
 
-## Getting started
+## Tech Stack
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+- **Java 21**
+- **Spring Boot 4**
+- **MongoDB** — data persistence
+- **Apache Kafka** — event streaming
+- **Maven** — build tool
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+---
 
-## Add your files
+## Prerequisites
 
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
+Make sure the following are installed before running the application:
+
+- Java 21+
+- Maven (or use the included `mvnw` wrapper)
+- MongoDB (running on `localhost:27017`)
+- Apache Kafka (running on `localhost:9092`)
+
+---
+
+## Project Structure
 
 ```
-cd existing_repo
-git remote add origin https://gitlab.endava.com/Shir-Cheng.Ng/task-management-system.git
-git branch -M main
-git push -uf origin main
+src/main/java/org/example/taskmanagementsystem/
+├── controller/        # REST API endpoints
+├── dto/               # Request and response objects
+├── exception/         # Global exception handling
+├── kafka/             # Kafka producer and consumer
+├── mapper/            # Object mapping (TaskMapper)
+├── model/             # MongoDB document models
+├── repository/        # MongoDB repositories
+├── service/           # Business logic
+│   └── impl/
+└── util/              # Enums (TaskStatus, TaskPriority)
 ```
 
-## Integrate with your tools
+---
 
-- [ ] [Set up project integrations](https://gitlab.endava.com/Shir-Cheng.Ng/task-management-system/-/settings/integrations)
+## Setup Instructions
 
-## Collaborate with your team
+### 1. Clone the repository
 
-- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-- [ ] [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
+```bash
+git clone git@gitlab-ssh.endava.com:Shir-Cheng.Ng/task-management-system.git
+cd task-management-system
+```
 
-## Test and Deploy
+### 2. Start MongoDB
 
-Use the built-in continuous integration in GitLab.
+Make sure MongoDB is running on the default port: `localhost:27017`
 
-- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/)
-- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
+### 3. Start Apache Kafka
 
-***
+Open two separate terminals using administrator:
 
-# Editing this README
+**Terminal 1 — Start Zookeeper:**
+```bash
+C:\kafka\kafka_2.12-3.5.2\bin\windows\zookeeper-server-start.bat C:\kafka\kafka_2.12-3.5.2\config\zookeeper.properties
+```
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
+**Terminal 2 — Start Kafka:**
+```bash
+C:\kafka\kafka_2.12-3.5.2\bin\windows\kafka-server-start.bat C:\kafka\kafka_2.12-3.5.2\config\server.properties
+```
 
-## Suggestions for a good README
+> Tip: Move Kafka to `C:\kafka\` to avoid Windows path length errors.
 
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
+### 4. Configure `application.properties`
 
-## Name
-Choose a self-explaining name for your project.
+The file is located at `src/main/resources/application.properties`:
 
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
+```properties
+spring.application.name=task-management-system
 
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
+# MongoDB
+spring.mongodb.host=localhost
+spring.mongodb.port=27017
+spring.mongodb.database=task-management
 
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+# Kafka
+spring.kafka.bootstrap-servers=localhost:9092
 
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
+# Producer
+spring.kafka.producer.key-serializer=org.apache.kafka.common.serialization.StringSerializer
+spring.kafka.producer.value-serializer=org.springframework.kafka.support.serializer.JsonSerializer
 
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
+# Consumer
+spring.kafka.consumer.group-id=task-group
+spring.kafka.consumer.auto-offset-reset=earliest
+spring.kafka.consumer.key-deserializer=org.apache.kafka.common.serialization.StringDeserializer
+spring.kafka.consumer.value-deserializer=org.springframework.kafka.support.serializer.JsonDeserializer
+spring.kafka.consumer.properties.spring.json.trusted.packages=*
+```
 
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
+### 5. Run the application
 
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
+#### Mark `src/main/java` as Sources Root in IntelliJ (if `Main` not found)
 
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
+1. Open the Project tool window in IntelliJ.
+2. Right-click the `task-management-system/src/main/java` folder.
+3. Choose `Mark Directory as` → `Sources Root`.
+4. Rebuild the project (Build → Rebuild Project).
 
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
+This ensures IntelliJ finds the `Main` entry point and compiles sources correctly.
 
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
 
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
+#### Run the project
 
-## License
-For open source projects, say how it is licensed.
+run `Main` directly from IntelliJ by creating a Run Configuration with `Main` as the main class.
 
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+
+The API will be available at: `http://localhost:8080`
+
+---
+
+## API Endpoints
+
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| POST | `/tasks` | Create a new task |
+| GET | `/tasks` | Get all tasks |
+| GET | `/tasks/{taskId}` | Get task by ID |
+| PUT | `/tasks/{taskId}` | Update a task |
+| DELETE | `/tasks/{taskId}` | Delete a task |
+
+---
+
+## Sample Request
+
+**POST** `/tasks`
+
+```json
+{
+  "title": "Prepare internship report",
+  "description": "Complete weekly internship summary",
+  "priority": "HIGH",
+  "dueDate": "2026-03-20"
+}
+```
+
+**Response 201 Created:**
+
+```json
+{
+  "id": "67d6f1a2b3c4d5e6f7a8b9c0",
+  "taskId": "TASK-0001",
+  "title": "Prepare internship report",
+  "description": "Complete weekly internship summary",
+  "status": "PENDING",
+  "priority": "HIGH",
+  "dueDate": "2026-03-20",
+  "createdAt": "2026-03-16T10:00:00",
+  "updatedAt": "2026-03-16T10:00:00"
+}
+```
+
+---
+
+## Task Data Model
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `taskId` | String | Auto-generated (e.g. TASK-0001) |
+| `title` | String | Task title (alphanumeric, required) |
+| `description` | String | Task description (required) |
+| `status` | Enum | `PENDING`, `IN_PROGRESS`, `COMPLETED` |
+| `priority` | Enum | `LOW`, `MEDIUM`, `HIGH` |
+| `dueDate` | LocalDate | Format: `yyyy-MM-dd` (today or future) |
+| `createdAt` | LocalDateTime | Auto-set on creation |
+| `updatedAt` | LocalDateTime | Auto-updated on modification |
+
+---
+
+## Validation Rules
+
+| Field | Rule |
+|-------|------|
+| `title` | Must not be empty, alphanumeric with spaces only |
+| `description` | Must not be empty |
+| `status` | Must be `PENDING`, `IN_PROGRESS`, or `COMPLETED` |
+| `priority` | Must be `LOW`, `MEDIUM`, or `HIGH` |
+| `dueDate` | Required, must be today or in the future (`yyyy-MM-dd`) |
+
+---
+
+## Error Responses
+
+| Status | Meaning |
+|--------|---------|
+| `400` | Bad Request — invalid input or validation failure |
+| `404` | Not Found — task does not exist |
+| `500` | Internal Server Error — unexpected error |
+
+**Example error response:**
+
+```json
+{
+  "timestamp": "2026-03-16T10:20:00",
+  "status": 404,
+  "error": "Not Found",
+  "message": "Task not found: TASK-0001",
+  "path": "/tasks/TASK-0001"
+}
+```
+
+---
+
+## Kafka Events
+
+A Kafka event is published to the `task-events` topic whenever a task is created, updated, or deleted.
+
+**Example event:**
+
+```json
+{
+  "eventType": "TASK_CREATED",
+  "taskId": "TASK-0001",
+  "title": "Prepare internship report",
+  "timestamp": "2026-03-16T10:00:00"
+}
+```
+
+**Event types:** `TASK_CREATED`, `TASK_UPDATED`, `TASK_DELETED`
+
+**Console log example:**
+
+```
+Published Kafka Event: TASK_CREATED for TASK-0001
+Received Kafka Event: TASK_CREATED for TASK-0001
+```
+
+---
+
+## Deliverables
+
+- Source code repository
+- `README.md` (this file)
+- Postman API collection
+- Screenshots of MongoDB data
+- Logs showing Kafka producer and consumer output

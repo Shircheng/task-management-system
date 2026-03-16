@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="bde5de3d-5805-4c9f-9d4e-3f5890f8ad22" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/.idea/compiler.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/copilot.data.migration.ask2agent.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/encodings.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/jarRepositories.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/modules.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/task-management-system.iml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/task-management-system/src/main/java/org/example/taskmanagementsystem/controller/TaskController.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/task-management-system/src/main/java/org/example/taskmanagementsystem/dto/CreateTaskRequest.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/task-management-system/src/main/java/org/example/taskmanagementsystem/dto/TaskDto.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/task-management-system/src/main/java/org/example/taskmanagementsystem/dto/UpdateTaskRequest.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/task-management-system/src/main/java/org/example/taskmanagementsystem/exception/BadRequestException.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/task-management-system/src/main/java/org/example/taskmanagementsystem/exception/GlobalExceptionHandler.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/task-management-system/src/main/java/org/example/taskmanagementsystem/exception/NotFoundException.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/task-management-system/src/main/java/org/example/taskmanagementsystem/kafka/KafkaConfig.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/task-management-system/src/main/java/org/example/taskmanagementsystem/kafka/TaskEvent.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/task-management-system/src/main/java/org/example/taskmanagementsystem/kafka/TaskEventConsumer.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/task-management-system/src/main/java/org/example/taskmanagementsystem/kafka/TaskEventProducer.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/task-management-system/src/main/java/org/example/taskmanagementsystem/mapper/TaskMapper.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/task-management-system/src/main/java/org/example/taskmanagementsystem/model/Counter.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/task-management-system/src/main/java/org/example/taskmanagementsystem/model/Task.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/task-management-system/src/main/java/org/example/taskmanagementsystem/repository/TaskRepository.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/task-management-system/src/main/java/org/example/taskmanagementsystem/service/SequenceService.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/task-management-system/src/main/java/org/example/taskmanagementsystem/service/TaskService.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/task-management-system/src/main/java/org/example/taskmanagementsystem/service/impl/TaskServiceImpl.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/task-management-system/src/main/java/org/example/taskmanagementsystem/util/TaskPriority.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/task-management-system/src/main/java/org/example/taskmanagementsystem/util/TaskStatus.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="CopilotPersistence">
+    <persistenceIdMap>
+      <entry key="_C:/Users/sng/task-management-system" value="3Ap8t7qa4I2H0bxcNEivUta7uwc" />
+    </persistenceIdMap>
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="Class" />
+      </list>
+    </option>
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="MavenImportPreferences">
+    <option name="generalSettings">
+      <MavenGeneralSettings>
+        <option name="mavenHomeTypeForPersistence" value="WRAPPER" />
+      </MavenGeneralSettings>
+    </option>
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 8
+}</component>
+  <component name="ProjectId" id="3Ap8t7qa4I2H0bxcNEivUta7uwc" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "Application.TaskManagementSystemApplication.executor": "Run",
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "SHARE_PROJECT_CONFIGURATION_FILES": "true",
+    "git-widget-placeholder": "main",
+    "ignore.virus.scanning.warn.message": "true",
+    "kotlin-language-version-configured": "true",
+    "last_opened_file_path": "C:/Users/sng/task-management-system",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "vue.rearranger.settings.migration": "true"
+  }
+}]]></component>
+  <component name="RunManager" selected="Application.TaskManagementSystemApplication">
+    <configuration name="TaskManagementSystemApplication" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="org.example.taskmanagementsystem.TaskManagementSystemApplication" />
+      <module name="task-management-system" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="org.example.taskmanagementsystem.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="TaskManagementSystemApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
+      <module name="task-management-system" />
+      <option name="SPRING_BOOT_MAIN_CLASS" value="org.example.taskmanagementsystem.TaskManagementSystemApplication" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <recent_temporary>
+      <list>
+        <item itemvalue="Application.TaskManagementSystemApplication" />
+      </list>
+    </recent_temporary>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-jdk-30f59d01ecdd-2fc7cc6b9a17-intellij.indexing.shared.core-IU-253.31033.145" />
+        <option value="bundled-js-predefined-d6986cc7102b-9b0f141eb926-JavaScript-IU-253.31033.145" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="bde5de3d-5805-4c9f-9d4e-3f5890f8ad22" name="Changes" comment="" />
+      <created>1773278362986</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1773278362986</updated>
+      <workItem from="1773278364110" duration="318000" />
+      <workItem from="1773622913242" duration="14747000" />
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="github-copilot-workspace">
+    <instructionFileLocations>
+      <option value=".github/instructions" />
+    </instructionFileLocations>
+    <promptFileLocations>
+      <option value=".github/prompts" />
+    </promptFileLocations>
+  </component>
+</project>
