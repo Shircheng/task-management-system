@@ -23,6 +23,8 @@ public class GlobalExceptionHandler {
     public ResponseEntity<Map<String, Object>> handleValidationExceptions(
             MethodArgumentNotValidException ex, HttpServletRequest request) {
 
+        log.error("Validation error at {} : {}", request.getRequestURI(), ex.getMessage());
+
         Map<String, String> errors = new HashMap<>();
         ex.getBindingResult()
                 .getFieldErrors()
@@ -37,6 +39,8 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(HttpMessageNotReadableException.class)
     public ResponseEntity<Map<String, Object>> handleInvalidEnum(
             HttpMessageNotReadableException ex, HttpServletRequest request) {
+
+        log.error("Invalid request body at {} : {}", request.getRequestURI(), ex.getMessage());
 
         String message = "Invalid request body";
 
