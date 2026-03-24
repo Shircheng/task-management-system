@@ -20,12 +20,10 @@ public class TaskController {
     private final TaskService taskService;
 
     @PostMapping
-    public ResponseEntity<TaskDto> createTask(
-            @Valid @RequestBody CreateTaskRequest createTaskRequest,
-            UriComponentsBuilder uriComponentsBuilder) {
-        TaskDto taskDto = taskService.createTask(createTaskRequest);
-        var uri = uriComponentsBuilder.path("/tasks/{id}").buildAndExpand(taskDto.getId()).toUri();
-        return ResponseEntity.created(uri).body(taskDto);
+    public ResponseEntity<String> createTask(
+            @Valid @RequestBody CreateTaskRequest createTaskRequest) {
+        taskService.createTask(createTaskRequest);
+        return ResponseEntity.accepted().body("Create task event sent to Kafka");
     }
 
     @GetMapping
@@ -41,14 +39,14 @@ public class TaskController {
     }
 
     @PutMapping("/{taskId}")
-    public ResponseEntity<TaskDto> updateTask(@PathVariable String taskId, @Valid @RequestBody UpdateTaskRequest updateTaskRequest) {
-        TaskDto taskDto = taskService.updateTask(taskId, updateTaskRequest);
-        return ResponseEntity.ok(taskDto);
+    public ResponseEntity<String> updateTask(@PathVariable String taskId, @Valid @RequestBody UpdateTaskRequest updateTaskRequest) {
+        taskService.updateTask(taskId, updateTaskRequest);
+        return ResponseEntity.accepted().body("Update task event sent to Kafka");
     }
 
     @DeleteMapping("/{taskId}")
-    public ResponseEntity<Void> deleteTask(@PathVariable String taskId) {
+    public ResponseEntity<String> deleteTask(@PathVariable String taskId) {
         taskService.deleteTask(taskId);
-        return ResponseEntity.noContent().build();
+        return ResponseEntity.accepted().body("Delete task event sent to Kafka");
     }
 }

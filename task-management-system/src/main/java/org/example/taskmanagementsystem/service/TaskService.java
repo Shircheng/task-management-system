@@ -7,9 +7,9 @@ import org.example.taskmanagementsystem.dto.UpdateTaskRequest;
 import java.util.List;
 
 public interface TaskService {
-    TaskDto createTask(CreateTaskRequest request);
+    void createTask(CreateTaskRequest request);
     List<TaskDto> getAllTasks();
     TaskDto getTaskByTaskId(String taskId);
-    TaskDto updateTask(String taskId, UpdateTaskRequest request);
+    void updateTask(String taskId, UpdateTaskRequest request);
     void deleteTask(String taskId);
 }

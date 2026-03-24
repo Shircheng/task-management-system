@@ -30,20 +30,16 @@ public class TaskServiceImpl implements TaskService {
     private final TaskEventProducer taskEventProducer;
 
     @Override
-    public TaskDto createTask(CreateTaskRequest request) {
+    public void createTask(CreateTaskRequest request) {
         log.info("Creating task: {}", request);
 
-        Task task = taskMapper.toEntity(request);
         String taskId = sequenceService.generateTaskId();
-        task.setTaskId(taskId);
-        task.setStatus(TaskStatus.PENDING);
 
-        Task savedTask = taskRepository.save(task);
-        log.info("Task created: {}", savedTask);
-
-        taskEventProducer.publish(new TaskEvent("TASK_CREATED", savedTask.getTaskId(), savedTask.getTitle(), LocalDateTime.now()));
-
-        return taskMapper.toDto(savedTask);
+        taskEventProducer.publish(
+                new TaskEvent(
+                "TASK_CREATED", taskId, request.getTitle(), request.getDescription(),
+                        TaskStatus.PENDING, request.getPriority(), request.getDueDate(), LocalDateTime.now()
+                        ));
     }
 
     @Override
@@ -63,17 +59,18 @@ public class TaskServiceImpl implements TaskService {
     }
 
     @Override
-    public TaskDto updateTask(String taskId, UpdateTaskRequest request) {
+    public void updateTask(String taskId, UpdateTaskRequest request) {
         log.info("Updating task with taskId: {}", taskId);
         Task task = taskRepository.findByTaskId(taskId)
                 .orElseThrow(() -> new NotFoundException("Task not found"));
 
         taskMapper.update(request, task);
-        Task updatedTask = taskRepository.save(task);
 
-        taskEventProducer.publish(new TaskEvent("TASK_UPDATED", updatedTask.getTaskId(), updatedTask.getTitle(), LocalDateTime.now()));
+        taskEventProducer.publish(
+                new TaskEvent(
+                        "TASK_UPDATED", taskId, task.getTitle(), task.getDescription(),
+                        task.getStatus(), task.getPriority(), task.getDueDate(), LocalDateTime.now()));
 
-        return taskMapper.toDto(updatedTask);
     }
 
     @Override
@@ -81,8 +78,10 @@ public class TaskServiceImpl implements TaskService {
         log.info("Deleting task with taskId: {}", taskId);
         Task task = taskRepository.findByTaskId(taskId)
                 .orElseThrow(() -> new NotFoundException("Task not found"));
-        taskRepository.delete(task);
 
-        taskEventProducer.publish(new TaskEvent("TASK_DELETED", taskId, task.getTitle(), LocalDateTime.now()));
+        taskEventProducer.publish(
+                new TaskEvent(
+                        "TASK_DELETED", taskId, task.getTitle(), task.getDescription(),
+                        task.getStatus(), task.getPriority(), task.getDueDate(), LocalDateTime.now()));
     }
 }

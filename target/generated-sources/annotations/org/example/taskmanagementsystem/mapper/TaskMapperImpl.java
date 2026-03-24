@@ -3,15 +3,15 @@ package org.example.taskmanagementsystem.mapper;
 import java.time.ZoneOffset;
 import java.util.Date;
 import javax.annotation.processing.Generated;
-import org.example.taskmanagementsystem.dto.CreateTaskRequest;
 import org.example.taskmanagementsystem.dto.TaskDto;
 import org.example.taskmanagementsystem.dto.UpdateTaskRequest;
+import org.example.taskmanagementsystem.kafka.TaskEvent;
 import org.example.taskmanagementsystem.model.Task;
 import org.springframework.stereotype.Component;
 
 @Generated(
     value = "org.mapstruct.ap.MappingProcessor",
-    date = "2026-03-16T10:54:22+0800",
+    date = "2026-03-23T19:38:37+0800",
     comments = "version: 1.5.5.Final, compiler: javac, environment: Java 25.0.2 (Oracle Corporation)"
 )
 @Component
@@ -43,17 +43,19 @@ public class TaskMapperImpl implements TaskMapper {
     }
 
     @Override
-    public Task toEntity(CreateTaskRequest createTaskRequest) {
-        if ( createTaskRequest == null ) {
+    public Task toEntity(TaskEvent taskEvent) {
+        if ( taskEvent == null ) {
             return null;
         }
 
         Task task = new Task();
 
-        task.setTitle( createTaskRequest.getTitle() );
-        task.setDescription( createTaskRequest.getDescription() );
-        task.setPriority( createTaskRequest.getPriority() );
-        task.setDueDate( createTaskRequest.getDueDate() );
+        task.setTaskId( taskEvent.getTaskId() );
+        task.setTitle( taskEvent.getTitle() );
+        task.setDescription( taskEvent.getDescription() );
+        task.setStatus( taskEvent.getStatus() );
+        task.setPriority( taskEvent.getPriority() );
+        task.setDueDate( taskEvent.getDueDate() );
 
         return task;
     }
@@ -79,5 +81,18 @@ public class TaskMapperImpl implements TaskMapper {
         if ( request.getDueDate() != null ) {
             task.setDueDate( request.getDueDate() );
         }
+    }
+
+    @Override
+    public void update(TaskEvent event, Task task) {
+        if ( event == null ) {
+            return;
+        }
+
+        task.setTitle( event.getTitle() );
+        task.setDescription( event.getDescription() );
+        task.setStatus( event.getStatus() );
+        task.setPriority( event.getPriority() );
+        task.setDueDate( event.getDueDate() );
     }
 }

@@ -4,9 +4,21 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="bde5de3d-5805-4c9f-9d4e-3f5890f8ad22" name="Changes" comment="">
+    <list default="true" id="bde5de3d-5805-4c9f-9d4e-3f5890f8ad22" name="Changes" comment="exception handling logging">
+      <change afterPath="$PROJECT_DIR$/task-management-system/Dockerfile" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/task-management-system/docker-compose.yml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/compiler.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/compiler.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/task-management-system/src/main/java/org/example/taskmanagementsystem/exception/GlobalExceptionHandler.java" beforeDir="false" afterPath="$PROJECT_DIR$/task-management-system/src/main/java/org/example/taskmanagementsystem/exception/GlobalExceptionHandler.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/generated-sources/annotations/org/example/taskmanagementsystem/mapper/TaskMapperImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/target/generated-sources/annotations/org/example/taskmanagementsystem/mapper/TaskMapperImpl.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/task-management-system/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/task-management-system/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/task-management-system/src/main/java/org/example/taskmanagementsystem/TaskManagementSystemApplication.java" beforeDir="false" afterPath="$PROJECT_DIR$/task-management-system/src/main/java/org/example/taskmanagementsystem/TaskManagementSystemApplication.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/task-management-system/src/main/java/org/example/taskmanagementsystem/controller/TaskController.java" beforeDir="false" afterPath="$PROJECT_DIR$/task-management-system/src/main/java/org/example/taskmanagementsystem/controller/TaskController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/task-management-system/src/main/java/org/example/taskmanagementsystem/kafka/TaskEvent.java" beforeDir="false" afterPath="$PROJECT_DIR$/task-management-system/src/main/java/org/example/taskmanagementsystem/kafka/TaskEvent.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/task-management-system/src/main/java/org/example/taskmanagementsystem/kafka/TaskEventConsumer.java" beforeDir="false" afterPath="$PROJECT_DIR$/task-management-system/src/main/java/org/example/taskmanagementsystem/kafka/TaskEventConsumer.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/task-management-system/src/main/java/org/example/taskmanagementsystem/mapper/TaskMapper.java" beforeDir="false" afterPath="$PROJECT_DIR$/task-management-system/src/main/java/org/example/taskmanagementsystem/mapper/TaskMapper.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/task-management-system/src/main/java/org/example/taskmanagementsystem/service/TaskService.java" beforeDir="false" afterPath="$PROJECT_DIR$/task-management-system/src/main/java/org/example/taskmanagementsystem/service/TaskService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/task-management-system/src/main/java/org/example/taskmanagementsystem/service/impl/TaskServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/task-management-system/src/main/java/org/example/taskmanagementsystem/service/impl/TaskServiceImpl.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/task-management-system/src/main/resources/application.properties" beforeDir="false" afterPath="$PROJECT_DIR$/task-management-system/src/main/resources/application.properties" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -35,6 +47,9 @@
       </MavenGeneralSettings>
     </option>
   </component>
+  <component name="MavenRunner">
+    <option name="skipTests" value="true" />
+  </component>
   <component name="ProjectColorInfo">{
   &quot;associatedIndex&quot;: 8
 }</component>
@@ -43,26 +58,47 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;Application.TaskManagementSystemApplication.executor&quot;: &quot;Run&quot;,
-    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
-    &quot;SHARE_PROJECT_CONFIGURATION_FILES&quot;: &quot;true&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
-    &quot;ignore.virus.scanning.warn.message&quot;: &quot;true&quot;,
-    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
-    &quot;last_opened_file_path&quot;: &quot;C:/Users/sng/task-management-system&quot;,
-    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "Application.TaskManagementSystemApplication.executor": "Run",
+    "Maven.task-management-system [clean,package].executor": "Run",
+    "Maven.task-management-system [clean].executor": "Run",
+    "Maven.task-management-system [package].executor": "Run",
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "SHARE_PROJECT_CONFIGURATION_FILES": "true",
+    "git-widget-placeholder": "main",
+    "ignore.virus.scanning.warn.message": "true",
+    "kotlin-language-version-configured": "true",
+    "last_opened_file_path": "C:/Users/sng/task-management-system/task-management-system",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "project.structure.last.edited": "Project",
+    "project.structure.proportion": "0.0",
+    "project.structure.side.proportion": "0.0",
+    "settings.editor.selected.configurable": "terminal",
+    "vue.rearranger.settings.migration": "true"
   }
-}</component>
+}]]></component>
+  <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="C:\Users\sng\task-management-system\task-management-system" />
+    </key>
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="C:\Users\sng\task-management-system\task-management-system" />
+    </key>
+  </component>
+  <component name="RunAnythingCache">
+    <option name="myCommands">
+      <command value="mvn clean package" />
+    </option>
+  </component>
   <component name="RunManager" selected="Application.TaskManagementSystemApplication">
     <configuration name="TaskManagementSystemApplication" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
       <option name="MAIN_CLASS_NAME" value="org.example.taskmanagementsystem.TaskManagementSystemApplication" />
@@ -107,12 +143,29 @@
       <updated>1773278362986</updated>
       <workItem from="1773278364110" duration="318000" />
       <workItem from="1773622913242" duration="14747000" />
-      <workItem from="1773709037981" duration="7016000" />
+      <workItem from="1773709037981" duration="7962000" />
+      <workItem from="1773794727225" duration="3112000" />
+      <workItem from="1773905464720" duration="3979000" />
+      <workItem from="1774252822473" duration="12773000" />
+      <workItem from="1774314126907" duration="18121000" />
     </task>
+    <task id="LOCAL-00001" summary="exception handling logging">
+      <option name="closed" value="true" />
+      <created>1773739496123</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1773739496123</updated>
+    </task>
+    <option name="localTasksCounter" value="2" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="exception handling logging" />
+    <option name="LAST_COMMIT_MESSAGE" value="exception handling logging" />
   </component>
   <component name="github-copilot-workspace">
     <instructionFileLocations>
