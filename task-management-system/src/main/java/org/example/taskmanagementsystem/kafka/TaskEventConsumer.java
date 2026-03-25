@@ -8,6 +8,7 @@ import org.example.taskmanagementsystem.model.Task;
 import org.example.taskmanagementsystem.repository.TaskRepository;
 import org.springframework.kafka.annotation.KafkaListener;
 import org.springframework.stereotype.Component;
+import reactor.core.publisher.Mono;
 
 @Slf4j
 @Component
@@ -22,9 +23,9 @@ public class TaskEventConsumer {
             log.info("Received Kafka Event: {} for {}", event.getEventType(), event.getTaskId());
 
             switch (event.getEventType()) {
-                case "TASK_CREATED" -> handleCreate(event);
-                case "TASK_UPDATED" -> handleUpdate(event);
-                case "TASK_DELETED" -> handleDelete(event);
+                case "TASK_CREATED" -> handleCreate(event).subscribe();
+                case "TASK_UPDATED" -> handleUpdate(event).subscribe();
+                case "TASK_DELETED" -> handleDelete(event).subscribe();
                 default -> log.error("Unknown event type: {}", event.getEventType());
             }
 
@@ -33,29 +34,30 @@ public class TaskEventConsumer {
         }
     }
 
-    private void handleCreate(TaskEvent event) {
+    private Mono<Void> handleCreate(TaskEvent event) {
         Task task = taskMapper.toEntity(event);
 
-        taskRepository.save(task);
-        log.info("Task saved to DB: {}", task);
+        return taskRepository.save(task)
+                .doOnSuccess(t -> log.info("Task saved to DB: {}", task))
+                .then();
     }
 
-    private void handleUpdate(TaskEvent event) {
-        Task task = taskRepository.findByTaskId(event.getTaskId())
-                .orElseThrow(() -> new NotFoundException("Task not found: " + event.getTaskId()));
-
-        taskMapper.update(event, task);
-
-        taskRepository.save(task);
-        log.info("Task updated in DB: {}", task);
+    private Mono<Void> handleUpdate(TaskEvent event) {
+        return taskRepository.findByTaskId(event.getTaskId())
+                .switchIfEmpty(Mono.error(new NotFoundException("Task not found: " + event.getTaskId())))
+                .flatMap(task -> {
+                    taskMapper.update(event, task);
+                    return taskRepository.save(task);
+                })
+                .doOnSuccess(t -> log.info("Task updated in DB: {}", t))
+                .then();
     }
 
-    private void handleDelete(TaskEvent event) {
-        Task task = taskRepository.findByTaskId(event.getTaskId())
-                .orElseThrow(() -> new NotFoundException("Task not found: " + event.getTaskId()));
-
-        taskRepository.delete(task);
-
-        log.info("Task deleted from DB: {}", task);
+    private Mono<Void> handleDelete(TaskEvent event) {
+        return taskRepository.findByTaskId(event.getTaskId())
+                .switchIfEmpty(Mono.error(new NotFoundException("Task not found: " + event.getTaskId())))
+                .flatMap(task -> taskRepository.delete(task)
+                        .doOnSuccess(v -> log.info("Task deleted from DB: {}", task.getTaskId()))
+                );
     }
 }

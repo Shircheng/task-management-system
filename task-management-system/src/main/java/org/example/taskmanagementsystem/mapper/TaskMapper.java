@@ -1,6 +1,5 @@
 package org.example.taskmanagementsystem.mapper;
 
-import org.example.taskmanagementsystem.dto.CreateTaskRequest;
 import org.example.taskmanagementsystem.dto.TaskDto;
 import org.example.taskmanagementsystem.dto.UpdateTaskRequest;
 import org.example.taskmanagementsystem.kafka.TaskEvent;

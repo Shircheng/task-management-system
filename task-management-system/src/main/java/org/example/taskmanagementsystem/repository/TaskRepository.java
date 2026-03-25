@@ -1,10 +1,9 @@
 package org.example.taskmanagementsystem.repository;
 
 import org.example.taskmanagementsystem.model.Task;
-import org.springframework.data.mongodb.repository.MongoRepository;
+import org.springframework.data.mongodb.repository.ReactiveMongoRepository;
+import reactor.core.publisher.Mono;
 
-import java.util.Optional;
-
-public interface TaskRepository extends MongoRepository<Task, String> {
-    Optional<Task> findByTaskId(String taskId);
+public interface TaskRepository extends ReactiveMongoRepository<Task, String> {
+    Mono<Task> findByTaskId(String taskId);
 }

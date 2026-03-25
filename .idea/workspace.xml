@@ -4,21 +4,20 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="bde5de3d-5805-4c9f-9d4e-3f5890f8ad22" name="Changes" comment="exception handling logging">
-      <change afterPath="$PROJECT_DIR$/task-management-system/Dockerfile" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/task-management-system/docker-compose.yml" afterDir="false" />
+    <list default="true" id="bde5de3d-5805-4c9f-9d4e-3f5890f8ad22" name="Changes" comment="- change the kafka to event-driven architecture (api call -&gt; publish -&gt; consumer -&gt; mongodb)&#10;- dockerize the application&#10;- apply timezone">
       <change beforePath="$PROJECT_DIR$/.idea/compiler.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/compiler.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/generated-sources/annotations/org/example/taskmanagementsystem/mapper/TaskMapperImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/target/generated-sources/annotations/org/example/taskmanagementsystem/mapper/TaskMapperImpl.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/task-management-system/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/task-management-system/pom.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/task-management-system/src/main/java/org/example/taskmanagementsystem/TaskManagementSystemApplication.java" beforeDir="false" afterPath="$PROJECT_DIR$/task-management-system/src/main/java/org/example/taskmanagementsystem/TaskManagementSystemApplication.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/task-management-system/src/main/java/org/example/taskmanagementsystem/controller/TaskController.java" beforeDir="false" afterPath="$PROJECT_DIR$/task-management-system/src/main/java/org/example/taskmanagementsystem/controller/TaskController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/task-management-system/src/main/java/org/example/taskmanagementsystem/kafka/TaskEvent.java" beforeDir="false" afterPath="$PROJECT_DIR$/task-management-system/src/main/java/org/example/taskmanagementsystem/kafka/TaskEvent.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/task-management-system/src/main/java/org/example/taskmanagementsystem/exception/GlobalExceptionHandler.java" beforeDir="false" afterPath="$PROJECT_DIR$/task-management-system/src/main/java/org/example/taskmanagementsystem/exception/GlobalExceptionHandler.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/task-management-system/src/main/java/org/example/taskmanagementsystem/kafka/TaskEventConsumer.java" beforeDir="false" afterPath="$PROJECT_DIR$/task-management-system/src/main/java/org/example/taskmanagementsystem/kafka/TaskEventConsumer.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/task-management-system/src/main/java/org/example/taskmanagementsystem/mapper/TaskMapper.java" beforeDir="false" afterPath="$PROJECT_DIR$/task-management-system/src/main/java/org/example/taskmanagementsystem/mapper/TaskMapper.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/task-management-system/src/main/java/org/example/taskmanagementsystem/model/Task.java" beforeDir="false" afterPath="$PROJECT_DIR$/task-management-system/src/main/java/org/example/taskmanagementsystem/model/Task.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/task-management-system/src/main/java/org/example/taskmanagementsystem/repository/TaskRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/task-management-system/src/main/java/org/example/taskmanagementsystem/repository/TaskRepository.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/task-management-system/src/main/java/org/example/taskmanagementsystem/service/SequenceService.java" beforeDir="false" afterPath="$PROJECT_DIR$/task-management-system/src/main/java/org/example/taskmanagementsystem/service/SequenceService.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/task-management-system/src/main/java/org/example/taskmanagementsystem/service/TaskService.java" beforeDir="false" afterPath="$PROJECT_DIR$/task-management-system/src/main/java/org/example/taskmanagementsystem/service/TaskService.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/task-management-system/src/main/java/org/example/taskmanagementsystem/service/impl/TaskServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/task-management-system/src/main/java/org/example/taskmanagementsystem/service/impl/TaskServiceImpl.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/task-management-system/src/main/resources/application.properties" beforeDir="false" afterPath="$PROJECT_DIR$/task-management-system/src/main/resources/application.properties" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -73,7 +72,7 @@
     "git-widget-placeholder": "main",
     "ignore.virus.scanning.warn.message": "true",
     "kotlin-language-version-configured": "true",
-    "last_opened_file_path": "C:/Users/sng/task-management-system/task-management-system",
+    "last_opened_file_path": "C:/Users/sng/task-management-system",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.tslint": "true",
     "node.js.selected.package.eslint": "(autodetect)",
@@ -147,7 +146,8 @@
       <workItem from="1773794727225" duration="3112000" />
       <workItem from="1773905464720" duration="3979000" />
       <workItem from="1774252822473" duration="12773000" />
-      <workItem from="1774314126907" duration="18121000" />
+      <workItem from="1774314126907" duration="19396000" />
+      <workItem from="1774403958086" duration="17250000" />
     </task>
     <task id="LOCAL-00001" summary="exception handling logging">
       <option name="closed" value="true" />
@@ -157,15 +157,35 @@
       <option name="project" value="LOCAL" />
       <updated>1773739496123</updated>
     </task>
-    <option name="localTasksCounter" value="2" />
+    <task id="LOCAL-00002" summary="- change the kafka to event-driven architecture (api call -&gt; publish -&gt; consumer -&gt; mongodb)&#10;- dockerize the application&#10;- apply timezone">
+      <option name="closed" value="true" />
+      <created>1774342571499</created>
+      <option name="number" value="00002" />
+      <option name="presentableId" value="LOCAL-00002" />
+      <option name="project" value="LOCAL" />
+      <updated>1774342571499</updated>
+    </task>
+    <option name="localTasksCounter" value="3" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
   </component>
+  <component name="Vcs.Log.Tabs.Properties">
+    <option name="TAB_STATES">
+      <map>
+        <entry key="MAIN">
+          <value>
+            <State />
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
   <component name="VcsManagerConfiguration">
     <MESSAGE value="exception handling logging" />
-    <option name="LAST_COMMIT_MESSAGE" value="exception handling logging" />
+    <MESSAGE value="- change the kafka to event-driven architecture (api call -&gt; publish -&gt; consumer -&gt; mongodb)&#10;- dockerize the application&#10;- apply timezone" />
+    <option name="LAST_COMMIT_MESSAGE" value="- change the kafka to event-driven architecture (api call -&gt; publish -&gt; consumer -&gt; mongodb)&#10;- dockerize the application&#10;- apply timezone" />
   </component>
   <component name="github-copilot-workspace">
     <instructionFileLocations>

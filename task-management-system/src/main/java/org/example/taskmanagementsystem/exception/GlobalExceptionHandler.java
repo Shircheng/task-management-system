@@ -1,13 +1,13 @@
 package org.example.taskmanagementsystem.exception;
 
-import jakarta.servlet.http.HttpServletRequest;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.http.converter.HttpMessageNotReadableException;
-import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.bind.support.WebExchangeBindException;
+import org.springframework.web.server.ServerWebExchange;
+import org.springframework.web.server.ServerWebInputException;
 import tools.jackson.databind.exc.InvalidFormatException;
 
 import java.time.LocalDate;
@@ -19,76 +19,76 @@ import java.util.stream.Collectors;
 @Slf4j
 public class GlobalExceptionHandler {
 
-    @ExceptionHandler(MethodArgumentNotValidException.class)
+    @ExceptionHandler(WebExchangeBindException.class)
     public ResponseEntity<Map<String, Object>> handleValidationExceptions(
-            MethodArgumentNotValidException ex, HttpServletRequest request) {
+            WebExchangeBindException ex, ServerWebExchange request) {
 
-        log.error("Validation error at {} : {}", request.getRequestURI(), ex.getMessage());
+        log.error("Validation error at {} : {}", request.getRequest().getPath().value(), ex.getMessage());
 
         Map<String, String> errors = new HashMap<>();
         ex.getBindingResult()
                 .getFieldErrors()
-                .stream()
-                .sorted(Comparator.comparing(error ->
-                        Objects.equals(error.getCode(), "NotBlank") ? 0 : 1))
                 .forEach(error -> errors.putIfAbsent(error.getField(), error.getDefaultMessage()));
 
-        return buildResponseWithErrors(HttpStatus.BAD_REQUEST, "Validation failed", errors, request.getRequestURI());
+        return buildResponseWithErrors(HttpStatus.BAD_REQUEST, "Validation failed", errors, request.getRequest().getPath().value());
     }
 
-    @ExceptionHandler(HttpMessageNotReadableException.class)
+    @ExceptionHandler(ServerWebInputException.class)
     public ResponseEntity<Map<String, Object>> handleInvalidEnum(
-            HttpMessageNotReadableException ex, HttpServletRequest request) {
+            ServerWebInputException ex, ServerWebExchange request) {
 
-        log.error("Invalid request body at {} : {}", request.getRequestURI(), ex.getMessage());
+        log.error("Invalid request body at {} : {}", request.getRequest().getPath().value(), ex.getMessage());
 
         String message = "Invalid request body";
 
         Throwable cause = ex.getCause();
-        if (cause instanceof InvalidFormatException invalidFormat) {
-            String fieldName = "unknown";
-            if (invalidFormat.getPath() != null && !invalidFormat.getPath().isEmpty()) {
-                fieldName = invalidFormat.getPath().getFirst().getPropertyName();
+        while (cause != null) {
+            if (cause instanceof InvalidFormatException invalidFormat) {
+                String fieldName = "unknown";
+                if (invalidFormat.getPath() != null && !invalidFormat.getPath().isEmpty()) {
+                    fieldName = invalidFormat.getPath().getFirst().getPropertyName();
+                }
+
+                Object invalidValue = invalidFormat.getValue();
+                Class<?> targetType = invalidFormat.getTargetType();
+
+                if (targetType != null && targetType.isEnum()) {
+                    // Handle invalid enum (status, priority)
+                    String allowedValues = Arrays.stream(targetType.getEnumConstants())
+                            .map(Object::toString)
+                            .collect(Collectors.joining(", "));
+                    message = "Invalid value '" + invalidValue + "' for field '" + fieldName + "'. Allowed values: " + allowedValues;
+
+                } else if (targetType == LocalDate.class) {
+                    // Handle invalid date format
+                    message = "Invalid date format for field '" + fieldName + "': '" + invalidValue + "'. Expected format: yyyy-MM-dd";
+                }
             }
-
-            Object invalidValue = invalidFormat.getValue();
-            Class<?> targetType = invalidFormat.getTargetType();
-
-            if (targetType != null && targetType.isEnum()) {
-                // Handle invalid enum (status, priority)
-                String allowedValues = Arrays.stream(targetType.getEnumConstants())
-                        .map(Object::toString)
-                        .collect(Collectors.joining(", "));
-                message = "Invalid value '" + invalidValue + "' for field '" + fieldName + "'. Allowed values: " + allowedValues;
-
-            } else if (targetType == LocalDate.class) {
-                // Handle invalid date format
-                message = "Invalid date format for field '" + fieldName + "': '" + invalidValue + "'. Expected format: yyyy-MM-dd";
-            }
+            cause = cause.getCause();
         }
 
-        return buildResponse(HttpStatus.BAD_REQUEST, message, request.getRequestURI());
+        return buildResponse(HttpStatus.BAD_REQUEST, message, request.getRequest().getPath().value());
     }
 
     @ExceptionHandler(NotFoundException.class)
     public ResponseEntity<Map<String, Object>> handleNotFoundException(
-            NotFoundException ex, HttpServletRequest request) {
+            NotFoundException ex, ServerWebExchange request) {
         log.error("Not Found Exception: {}", ex.getMessage());
-        return buildResponse(HttpStatus.NOT_FOUND, ex.getMessage(), request.getRequestURI());
+        return buildResponse(HttpStatus.NOT_FOUND, ex.getMessage(), request.getRequest().getPath().value());
     }
 
     @ExceptionHandler(BadRequestException.class)
     public ResponseEntity<Map<String, Object>> handleBadRequestException(
-            BadRequestException ex, HttpServletRequest request) {
+            BadRequestException ex, ServerWebExchange request) {
         log.error("Bad Request Exception: {}", ex.getMessage());
-        return buildResponse(HttpStatus.BAD_REQUEST, ex.getMessage(), request.getRequestURI());
+        return buildResponse(HttpStatus.BAD_REQUEST, ex.getMessage(), request.getRequest().getPath().value());
     }
 
     @ExceptionHandler(Exception.class)
     public ResponseEntity<Map<String, Object>> handleException(
-            Exception ex, HttpServletRequest request) {
+            Exception ex, ServerWebExchange request) {
         log.error("Unexpected error: {}", ex.getMessage());
-        return buildResponse(HttpStatus.INTERNAL_SERVER_ERROR, ex.getMessage(), request.getRequestURI());
+        return buildResponse(HttpStatus.INTERNAL_SERVER_ERROR, ex.getMessage(), request.getRequest().getPath().value());
     }
 
     private ResponseEntity<Map<String, Object>> buildResponse(

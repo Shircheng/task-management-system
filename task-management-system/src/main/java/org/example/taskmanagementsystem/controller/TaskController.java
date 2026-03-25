@@ -1,17 +1,15 @@
 package org.example.taskmanagementsystem.controller;
 
 import jakarta.validation.Valid;
-import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import org.example.taskmanagementsystem.dto.CreateTaskRequest;
 import org.example.taskmanagementsystem.dto.TaskDto;
 import org.example.taskmanagementsystem.dto.UpdateTaskRequest;
 import org.example.taskmanagementsystem.service.TaskService;
-import org.springframework.http.ResponseEntity;
+import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
-import org.springframework.web.util.UriComponentsBuilder;
-
-import java.util.List;
+import reactor.core.publisher.Flux;
+import reactor.core.publisher.Mono;
 
 @RestController
 @RequestMapping("/tasks")
@@ -20,33 +18,35 @@ public class TaskController {
     private final TaskService taskService;
 
     @PostMapping
-    public ResponseEntity<String> createTask(
+    @ResponseStatus(HttpStatus.CREATED)
+    public Mono<String> createTask(
             @Valid @RequestBody CreateTaskRequest createTaskRequest) {
-        taskService.createTask(createTaskRequest);
-        return ResponseEntity.accepted().body("Create task event sent to Kafka");
+        return taskService.createTask(createTaskRequest).thenReturn("Create task event sent to Kafka");
     }
 
     @GetMapping
-    public ResponseEntity<List<TaskDto>> getAllTasks() {
-        List<TaskDto> tasks = taskService.getAllTasks();
-        return ResponseEntity.ok(tasks);
+    public Flux<TaskDto> getAllTasks() {
+        return taskService.getAllTasks();
     }
 
     @GetMapping("/{taskId}")
-    public ResponseEntity<TaskDto> getTaskById(@PathVariable String taskId) {
-        TaskDto taskDto = taskService.getTaskByTaskId(taskId);
-        return ResponseEntity.ok(taskDto);
+    public Mono<TaskDto> getTaskById(@PathVariable String taskId) {
+        return taskService.getTaskByTaskId(taskId);
     }
 
     @PutMapping("/{taskId}")
-    public ResponseEntity<String> updateTask(@PathVariable String taskId, @Valid @RequestBody UpdateTaskRequest updateTaskRequest) {
-        taskService.updateTask(taskId, updateTaskRequest);
-        return ResponseEntity.accepted().body("Update task event sent to Kafka");
+    @ResponseStatus(HttpStatus.ACCEPTED)
+    public Mono<String> updateTask(
+            @PathVariable String taskId,
+            @Valid @RequestBody UpdateTaskRequest updateTaskRequest) {
+        return taskService.updateTask(taskId, updateTaskRequest)
+                .thenReturn("Update task event sent to Kafka");
     }
 
     @DeleteMapping("/{taskId}")
-    public ResponseEntity<String> deleteTask(@PathVariable String taskId) {
-        taskService.deleteTask(taskId);
-        return ResponseEntity.accepted().body("Delete task event sent to Kafka");
+    @ResponseStatus(HttpStatus.ACCEPTED)
+    public Mono<String> deleteTask(@PathVariable String taskId) {
+        return taskService.deleteTask(taskId)
+                .thenReturn("Delete task event sent to Kafka");
     }
 }

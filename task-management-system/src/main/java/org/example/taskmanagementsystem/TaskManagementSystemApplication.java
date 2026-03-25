@@ -3,12 +3,12 @@ package org.example.taskmanagementsystem;
 import jakarta.annotation.PostConstruct;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
-import org.springframework.data.mongodb.config.EnableMongoAuditing;
+import org.springframework.data.mongodb.config.EnableReactiveMongoAuditing;
 
 import java.util.TimeZone;
 
 @SpringBootApplication
-@EnableMongoAuditing
+@EnableReactiveMongoAuditing
 public class TaskManagementSystemApplication {
 
     @PostConstruct

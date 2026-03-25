@@ -9,15 +9,15 @@ import org.example.taskmanagementsystem.exception.NotFoundException;
 import org.example.taskmanagementsystem.kafka.TaskEvent;
 import org.example.taskmanagementsystem.kafka.TaskEventProducer;
 import org.example.taskmanagementsystem.mapper.TaskMapper;
-import org.example.taskmanagementsystem.model.Task;
 import org.example.taskmanagementsystem.repository.TaskRepository;
 import org.example.taskmanagementsystem.service.SequenceService;
 import org.example.taskmanagementsystem.service.TaskService;
 import org.example.taskmanagementsystem.util.TaskStatus;
 import org.springframework.stereotype.Service;
+import reactor.core.publisher.Flux;
+import reactor.core.publisher.Mono;
 
 import java.time.LocalDateTime;
-import java.util.List;
 
 @Service
 @RequiredArgsConstructor
@@ -30,58 +30,66 @@ public class TaskServiceImpl implements TaskService {
     private final TaskEventProducer taskEventProducer;
 
     @Override
-    public void createTask(CreateTaskRequest request) {
+    public Mono<Void> createTask(CreateTaskRequest request) {
         log.info("Creating task: {}", request);
 
-        String taskId = sequenceService.generateTaskId();
-
-        taskEventProducer.publish(
-                new TaskEvent(
-                "TASK_CREATED", taskId, request.getTitle(), request.getDescription(),
-                        TaskStatus.PENDING, request.getPriority(), request.getDueDate(), LocalDateTime.now()
-                        ));
+        return sequenceService.generateTaskId()
+                .flatMap(taskId -> {
+                    taskEventProducer.publish(new TaskEvent(
+                            "TASK_CREATED", taskId,
+                            request.getTitle(), request.getDescription(),
+                            TaskStatus.PENDING, request.getPriority(),
+                            request.getDueDate(), LocalDateTime.now()
+                    ));
+                    return Mono.empty();
+                });
     }
 
     @Override
-    public List<TaskDto> getAllTasks() {
+    public Flux<TaskDto> getAllTasks() {
         log.info("Fetching all tasks");
         return taskRepository.findAll()
-                .stream()
-                .map(taskMapper::toDto)
-                .toList();
+                .map(taskMapper::toDto);
     }
 
     @Override
-    public TaskDto getTaskByTaskId(String taskId) {
+    public Mono<TaskDto> getTaskByTaskId(String taskId) {
         log.info("Fetching task by taskId: {}", taskId);
-        Task task = taskRepository.findByTaskId(taskId).orElseThrow(() -> new NotFoundException("Task not found"));
-        return taskMapper.toDto(task);
+        return taskRepository.findByTaskId(taskId)
+                .switchIfEmpty(Mono.error(new NotFoundException("Task not found")))
+                .map(taskMapper::toDto);
     }
 
     @Override
-    public void updateTask(String taskId, UpdateTaskRequest request) {
+    public Mono<Void> updateTask(String taskId, UpdateTaskRequest request) {
         log.info("Updating task with taskId: {}", taskId);
-        Task task = taskRepository.findByTaskId(taskId)
-                .orElseThrow(() -> new NotFoundException("Task not found"));
-
-        taskMapper.update(request, task);
-
-        taskEventProducer.publish(
-                new TaskEvent(
-                        "TASK_UPDATED", taskId, task.getTitle(), task.getDescription(),
-                        task.getStatus(), task.getPriority(), task.getDueDate(), LocalDateTime.now()));
-
+        return taskRepository.findByTaskId(taskId)
+                .switchIfEmpty(Mono.error(new NotFoundException("Task not found")))
+                .flatMap(task -> {
+                    taskMapper.update(request, task);
+                    taskEventProducer.publish(
+                            new TaskEvent(
+                                    "TASK_UPDATED", taskId, task.getTitle(), task.getDescription(),
+                                    task.getStatus(), task.getPriority(), task.getDueDate(), LocalDateTime.now()
+                            )
+                    );
+                    return Mono.empty();
+                });
     }
 
     @Override
-    public void deleteTask(String taskId) {
+    public Mono<Void> deleteTask(String taskId) {
         log.info("Deleting task with taskId: {}", taskId);
-        Task task = taskRepository.findByTaskId(taskId)
-                .orElseThrow(() -> new NotFoundException("Task not found"));
-
-        taskEventProducer.publish(
-                new TaskEvent(
-                        "TASK_DELETED", taskId, task.getTitle(), task.getDescription(),
-                        task.getStatus(), task.getPriority(), task.getDueDate(), LocalDateTime.now()));
+        return taskRepository.findByTaskId(taskId)
+                .switchIfEmpty(Mono.error(new NotFoundException("Task not found")))
+                .flatMap(task -> {
+                    taskEventProducer.publish(
+                            new TaskEvent(
+                                    "TASK_DELETED", taskId, task.getTitle(), task.getDescription(),
+                                    task.getStatus(), task.getPriority(), task.getDueDate(), LocalDateTime.now()
+                            )
+                    );
+                    return Mono.empty();
+                });
     }
 }
