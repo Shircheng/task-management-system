@@ -18,7 +18,7 @@ public class TaskController {
     private final TaskService taskService;
 
     @PostMapping
-    @ResponseStatus(HttpStatus.CREATED)
+    @ResponseStatus(HttpStatus.ACCEPTED)
     public Mono<String> createTask(
             @Valid @RequestBody CreateTaskRequest createTaskRequest) {
         return taskService.createTask(createTaskRequest).thenReturn("Create task event sent to Kafka");
