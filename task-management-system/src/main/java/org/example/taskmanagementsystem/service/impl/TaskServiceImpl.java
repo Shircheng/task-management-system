@@ -5,7 +5,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.example.taskmanagementsystem.dto.CreateTaskRequest;
 import org.example.taskmanagementsystem.dto.TaskDto;
 import org.example.taskmanagementsystem.dto.UpdateTaskRequest;
-import org.example.taskmanagementsystem.exception.NotFoundException;
+import org.example.taskmanagementsystem.exception.TaskNotFoundException;
 import org.example.taskmanagementsystem.kafka.TaskEvent;
 import org.example.taskmanagementsystem.kafka.TaskEventProducer;
 import org.example.taskmanagementsystem.mapper.TaskMapper;
@@ -56,7 +56,7 @@ public class TaskServiceImpl implements TaskService {
     public Mono<TaskDto> getTaskByTaskId(String taskId) {
         log.info("Fetching task by taskId: {}", taskId);
         return taskRepository.findByTaskId(taskId)
-                .switchIfEmpty(Mono.error(new NotFoundException("Task not found")))
+                .switchIfEmpty(Mono.error(new TaskNotFoundException("Task not found")))
                 .map(taskMapper::toDto);
     }
 
@@ -64,7 +64,7 @@ public class TaskServiceImpl implements TaskService {
     public Mono<Void> updateTask(String taskId, UpdateTaskRequest request) {
         log.info("Updating task with taskId: {}", taskId);
         return taskRepository.findByTaskId(taskId)
-                .switchIfEmpty(Mono.error(new NotFoundException("Task not found")))
+                .switchIfEmpty(Mono.error(new TaskNotFoundException("Task not found")))
                 .flatMap(task -> {
                     taskMapper.update(request, task);
                     taskEventProducer.publish(
@@ -81,7 +81,7 @@ public class TaskServiceImpl implements TaskService {
     public Mono<Void> deleteTask(String taskId) {
         log.info("Deleting task with taskId: {}", taskId);
         return taskRepository.findByTaskId(taskId)
-                .switchIfEmpty(Mono.error(new NotFoundException("Task not found")))
+                .switchIfEmpty(Mono.error(new TaskNotFoundException("Task not found")))
                 .flatMap(task -> {
                     taskEventProducer.publish(
                             new TaskEvent(

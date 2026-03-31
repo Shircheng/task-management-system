@@ -70,18 +70,11 @@ public class GlobalExceptionHandler {
         return buildResponse(HttpStatus.BAD_REQUEST, message, request.getRequest().getPath().value());
     }
 
-    @ExceptionHandler(NotFoundException.class)
+    @ExceptionHandler(TaskNotFoundException.class)
     public ResponseEntity<Map<String, Object>> handleNotFoundException(
-            NotFoundException ex, ServerWebExchange request) {
+            TaskNotFoundException ex, ServerWebExchange request) {
         log.error("Not Found Exception: {}", ex.getMessage());
         return buildResponse(HttpStatus.NOT_FOUND, ex.getMessage(), request.getRequest().getPath().value());
-    }
-
-    @ExceptionHandler(BadRequestException.class)
-    public ResponseEntity<Map<String, Object>> handleBadRequestException(
-            BadRequestException ex, ServerWebExchange request) {
-        log.error("Bad Request Exception: {}", ex.getMessage());
-        return buildResponse(HttpStatus.BAD_REQUEST, ex.getMessage(), request.getRequest().getPath().value());
     }
 
     @ExceptionHandler(Exception.class)

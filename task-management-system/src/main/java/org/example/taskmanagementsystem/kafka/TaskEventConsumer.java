@@ -2,7 +2,7 @@ package org.example.taskmanagementsystem.kafka;
 
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.example.taskmanagementsystem.exception.NotFoundException;
+import org.example.taskmanagementsystem.exception.TaskNotFoundException;
 import org.example.taskmanagementsystem.mapper.TaskMapper;
 import org.example.taskmanagementsystem.model.Task;
 import org.example.taskmanagementsystem.repository.TaskRepository;
@@ -44,7 +44,7 @@ public class TaskEventConsumer {
 
     private Mono<Void> handleUpdate(TaskEvent event) {
         return taskRepository.findByTaskId(event.getTaskId())
-                .switchIfEmpty(Mono.error(new NotFoundException("Task not found: " + event.getTaskId())))
+                .switchIfEmpty(Mono.error(new TaskNotFoundException("Task not found: " + event.getTaskId())))
                 .flatMap(task -> {
                     taskMapper.update(event, task);
                     return taskRepository.save(task);
@@ -55,7 +55,7 @@ public class TaskEventConsumer {
 
     private Mono<Void> handleDelete(TaskEvent event) {
         return taskRepository.findByTaskId(event.getTaskId())
-                .switchIfEmpty(Mono.error(new NotFoundException("Task not found: " + event.getTaskId())))
+                .switchIfEmpty(Mono.error(new TaskNotFoundException("Task not found: " + event.getTaskId())))
                 .flatMap(task -> taskRepository.delete(task)
                         .doOnSuccess(v -> log.info("Task deleted from DB: {}", task.getTaskId()))
                 );

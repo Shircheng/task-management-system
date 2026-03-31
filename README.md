@@ -1,6 +1,7 @@
 # Task Management System
 
-A backend REST API for managing tasks built with Spring Boot, Apache Kafka, and MongoDB.
+A backend REST API for managing tasks built with Spring Boot, Apache Kafka, Docker and MongoDB 
+using Event-Driven Architecture (EDA) and Reactive Programming.
 
 ---
 
@@ -8,20 +9,25 @@ A backend REST API for managing tasks built with Spring Boot, Apache Kafka, and 
 
 - **Java 21**
 - **Spring Boot 4**
-- **MongoDB** — data persistence
-- **Apache Kafka** — event streaming
-- **Maven** — build tool
+- **Spring WebFlux** - reactive programming(Netty)
+- **MongoDB** - data persistence (Reactive)
+- **Apache Kafka** - event streaming
+- **Docker** - containerization
+- **Maven** - build tool
 
 ---
 
 ## Prerequisites
 
 Make sure the following are installed before running the application:
+### Running with Docker (Recommended)
+- **Rancher Desktop** 
 
-- Java 21+
-- Maven (or use the included `mvnw` wrapper)
-- MongoDB (running on `localhost:27017`)
-- Apache Kafka (running on `localhost:9092`)
+### Running Locally
+- **Java 21+**
+- **Maven** (or use included `mvnw` wrapper)
+- **MongoDB** running on `localhost:27017`
+- **Apache Kafka** running on `localhost:9092`
 
 ---
 
@@ -29,13 +35,13 @@ Make sure the following are installed before running the application:
 
 ```
 src/main/java/org/example/taskmanagementsystem/
-├── controller/        # REST API endpoints
+├── controller/        # REST API endpoints (WebFlux)
 ├── dto/               # Request and response objects
 ├── exception/         # Global exception handling
 ├── kafka/             # Kafka producer and consumer
 ├── mapper/            # Object mapping (TaskMapper)
 ├── model/             # MongoDB document models
-├── repository/        # MongoDB repositories
+├── repository/        # Reactive MongoDB repositories
 ├── service/           # Business logic
 │   └── impl/
 └── util/              # Enums (TaskStatus, TaskPriority)
@@ -43,7 +49,7 @@ src/main/java/org/example/taskmanagementsystem/
 
 ---
 
-## Setup Instructions
+## Running with Docker
 
 ### 1. Clone the repository
 
@@ -52,11 +58,39 @@ git clone git@gitlab-ssh.endava.com:Shir-Cheng.Ng/task-management-system.git
 cd task-management-system
 ```
 
-### 2. Start MongoDB
+### 2. Build and start all services
+```bash
+docker-compose up --build
+```
 
-Make sure MongoDB is running on the default port: `localhost:27017`
+This starts 4 containers:
+- `task-management-system` — Spring Boot app (port 8080)
+- `mongodb` — MongoDB (port 27017)
+- `kafka` — Apache Kafka (port 9092)
+- `zookeeper` — Zookeeper (internal only)
 
-### 3. Start Apache Kafka
+### 3. Stop all services
+
+```bash
+docker-compose down
+```
+
+### 4. Stop and remove all data
+
+```bash
+docker-compose down -v
+```
+
+The API will be available at: `http://localhost:8080`
+
+---
+
+## Running Locally (Without Docker)
+### 1. Start MongoDB
+
+Make sure MongoDB is running on: `localhost:27017`
+
+### 2. Start Apache Kafka
 
 Open two separate terminals using administrator:
 
@@ -72,34 +106,7 @@ C:\kafka\kafka_2.12-3.5.2\bin\windows\kafka-server-start.bat C:\kafka\kafka_2.12
 
 > Tip: Move Kafka to `C:\kafka\` to avoid Windows path length errors.
 
-### 4. Configure `application.properties`
-
-The file is located at `src/main/resources/application.properties`:
-
-```properties
-spring.application.name=task-management-system
-
-# MongoDB
-spring.mongodb.host=localhost
-spring.mongodb.port=27017
-spring.mongodb.database=task-management
-
-# Kafka
-spring.kafka.bootstrap-servers=localhost:9092
-
-# Producer
-spring.kafka.producer.key-serializer=org.apache.kafka.common.serialization.StringSerializer
-spring.kafka.producer.value-serializer=org.springframework.kafka.support.serializer.JsonSerializer
-
-# Consumer
-spring.kafka.consumer.group-id=task-group
-spring.kafka.consumer.auto-offset-reset=earliest
-spring.kafka.consumer.key-deserializer=org.apache.kafka.common.serialization.StringDeserializer
-spring.kafka.consumer.value-deserializer=org.springframework.kafka.support.serializer.JsonDeserializer
-spring.kafka.consumer.properties.spring.json.trusted.packages=*
-```
-
-### 5. Run the application
+### 3. Run the application
 
 #### Mark `src/main/java` as Sources Root in IntelliJ (if `Main` not found)
 
@@ -134,7 +141,7 @@ The API will be available at: `http://localhost:8080`
 
 ## Sample Request
 
-**POST** `/tasks`
+**POST** `/tasks` — Create Task
 
 ```json
 {
@@ -145,24 +152,33 @@ The API will be available at: `http://localhost:8080`
 }
 ```
 
-**Response 201 Created:**
-
-```json
-{
-  "id": "67d6f1a2b3c4d5e6f7a8b9c0",
-  "taskId": "TASK-0001",
-  "title": "Prepare internship report",
-  "description": "Complete weekly internship summary",
-  "status": "PENDING",
-  "priority": "HIGH",
-  "dueDate": "2026-03-20",
-  "createdAt": "2026-03-16T10:00:00",
-  "updatedAt": "2026-03-16T10:00:00"
-}
+**Response `202 Accepted`:**
+```
+Create task event sent to Kafka
 ```
 
 ---
 
+### GET `/tasks` — Get All Tasks
+
+**Response `200 OK`:**
+```json
+[
+  {
+    "id": "67d6f1a2b3c4d5e6f7a8b9c0",
+    "taskId": "TASK-0001",
+    "title": "Prepare internship report",
+    "description": "Complete weekly internship summary",
+    "status": "PENDING",
+    "priority": "HIGH",
+    "dueDate": "2026-03-20",
+    "createdAt": "2026-03-16T10:00:00",
+    "updatedAt": "2026-03-16T10:00:00"
+  }
+]
+```
+
+---
 ## Task Data Model
 
 | Field | Type | Description |
@@ -192,21 +208,24 @@ The API will be available at: `http://localhost:8080`
 
 ## Error Responses
 
-| Status | Meaning |
-|--------|---------|
-| `400` | Bad Request — invalid input or validation failure |
-| `404` | Not Found — task does not exist |
-| `500` | Internal Server Error — unexpected error |
+| Exception                  | Status  | Meaning                                                                                                        |
+|----------------------------|---------|----------------------------------------------------------------------------------------------------------------|
+| `WebExchangeBindException` | `400`   | Bean validation fails on a request field (WebFlux equivalent of `MethodArgumentNotValidException`)             |
+| `ServerWebInputException`  | `400`   | Malformed request body or invalid enum value in JSON (WebFlux equivalent of `HttpMessageNotReadableException`) |
+| `TaskNotFoundException`    | `404`   | Task does not exist                                                                                            |
+| `Exception`                | `500`   | Internal Server Error — unexpected error                                                                       |
+
+
 
 **Example error response:**
 
 ```json
 {
-  "timestamp": "2026-03-16T10:20:00",
-  "status": 404,
+  "path": "/tasks/TASK-0003",
   "error": "Not Found",
-  "message": "Task not found: TASK-0001",
-  "path": "/tasks/TASK-0001"
+  "message": "Task not found",
+  "timestamp": "2026-03-31T13:47:27.102654337",
+  "status": 404
 }
 ```
 
@@ -217,12 +236,15 @@ The API will be available at: `http://localhost:8080`
 A Kafka event is published to the `task-events` topic whenever a task is created, updated, or deleted.
 
 **Example event:**
-
 ```json
 {
   "eventType": "TASK_CREATED",
   "taskId": "TASK-0001",
   "title": "Prepare internship report",
+  "description": "Complete weekly internship summary",
+  "status": "PENDING",
+  "priority": "HIGH",
+  "dueDate": "2026-03-20",
   "timestamp": "2026-03-16T10:00:00"
 }
 ```
@@ -230,10 +252,50 @@ A Kafka event is published to the `task-events` topic whenever a task is created
 **Event types:** `TASK_CREATED`, `TASK_UPDATED`, `TASK_DELETED`
 
 **Console log example:**
-
 ```
 Published Kafka Event: TASK_CREATED for TASK-0001
 Received Kafka Event: TASK_CREATED for TASK-0001
+Task saved to DB: TASK-0001
+```
+
+---
+
+## Event Flow
+
+```
+POST /tasks
+      ↓
+Service generates TASK-0001
+      ↓
+Publishes TASK_CREATED event to Kafka         ← 202 returned to client
+      ↓
+Consumer receives TASK_CREATED event (async)
+      ↓
+Task saved to MongoDB
+```
+
+---
+## Viewing Kafka Messages
+
+### From Docker Kafka
+
+```bash
+cd "C:\Users\sng\task-management-system\task-management-system"
+docker exec -it kafka kafka-console-consumer --bootstrap-server localhost:9092 --topic task-events --from-beginning
+```
+
+### From Local Kafka
+
+```bash
+cd C:\kafka\kafka_2.12-3.5.2
+bin\windows\kafka-console-consumer.bat --bootstrap-server localhost:9092 --topic task-events --from-beginning
+```
+
+**Example output:**
+```json
+{"eventType":"TASK_CREATED","taskId":"TASK-0001","title":"Prepare internship report","description":"Complete weekly internship summary","status":"PENDING","priority":"HIGH","dueDate":"2026-03-20","timestamp":"2026-03-16T10:00:00"}
+{"eventType":"TASK_UPDATED","taskId":"TASK-0001","title":"Prepare internship report","description":"Complete weekly internship summary","status":"IN_PROGRESS","priority":"HIGH","dueDate":"2026-03-20","timestamp":"2026-03-16T10:05:00"}
+{"eventType":"TASK_DELETED","taskId":"TASK-0001","title":"Prepare internship report","description":"Complete weekly internship summary","status":"IN_PROGRESS","priority":"HIGH","dueDate":"2026-03-20","timestamp":"2026-03-16T10:10:00"}
 ```
 
 ---
