@@ -23,4 +23,5 @@ public class TaskEvent {
     private LocalDate dueDate;
     @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd'T'HH:mm:ss")
     private LocalDateTime timestamp;
+    private String username;
 }

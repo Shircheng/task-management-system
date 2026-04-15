@@ -6,6 +6,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.bind.support.WebExchangeBindException;
+import org.springframework.web.server.ResponseStatusException;
 import org.springframework.web.server.ServerWebExchange;
 import org.springframework.web.server.ServerWebInputException;
 import tools.jackson.databind.exc.InvalidFormatException;
@@ -70,6 +71,26 @@ public class GlobalExceptionHandler {
         return buildResponse(HttpStatus.BAD_REQUEST, message, request.getRequest().getPath().value());
     }
 
+    @ExceptionHandler(ResponseStatusException.class)
+    public ResponseEntity<Map<String, Object>> handleResponseStatusException(
+            ResponseStatusException ex, ServerWebExchange request) {
+        String path = request.getRequest().getPath().value();
+        HttpStatus status = HttpStatus.valueOf(ex.getStatusCode().value());
+
+        String message = ex.getReason() != null ? ex.getReason() : "An error occurred";
+
+        // Custom logging based on the status code
+        if (status == HttpStatus.FORBIDDEN) {
+            log.warn("Forbidden access attempt at {}: {}", path, message);
+        } else if (status == HttpStatus.UNAUTHORIZED) {
+            log.warn("Unauthorized access attempt at {}: {}", path, message);
+        } else {
+            log.error("Response status exception at {}: {}", path, message);
+        }
+
+        return buildResponse(status, message, path);
+    }
+
     @ExceptionHandler(TaskNotFoundException.class)
     public ResponseEntity<Map<String, Object>> handleNotFoundException(
             TaskNotFoundException ex, ServerWebExchange request) {
@@ -110,4 +131,6 @@ public class GlobalExceptionHandler {
 
         return ResponseEntity.status(status).body(body);
     }
+
+    // TODO: kafka exception, keycloak exception
 }

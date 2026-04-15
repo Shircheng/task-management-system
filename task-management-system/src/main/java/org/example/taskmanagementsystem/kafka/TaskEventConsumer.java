@@ -36,9 +36,14 @@ public class TaskEventConsumer {
 
     private Mono<Void> handleCreate(TaskEvent event) {
         Task task = taskMapper.toEntity(event);
+        task.setCreatedBy(event.getUsername());
+        task.setUpdatedBy(event.getUsername());
 
         return taskRepository.save(task)
-                .doOnSuccess(t -> log.info("Task saved to DB: {}", task))
+                .doOnSuccess(t -> {
+                    log.info("Task saved to DB: {}", task);
+                    log.info("User {} created task {}", event.getUsername(), event.getTaskId());
+                })
                 .then();
     }
 
@@ -47,17 +52,26 @@ public class TaskEventConsumer {
                 .switchIfEmpty(Mono.error(new TaskNotFoundException("Task not found: " + event.getTaskId())))
                 .flatMap(task -> {
                     taskMapper.update(event, task);
+                    task.setUpdatedBy(event.getUsername());
                     return taskRepository.save(task);
                 })
-                .doOnSuccess(t -> log.info("Task updated in DB: {}", t))
+                .doOnSuccess(t -> {
+                    log.info("Task updated in DB: {}", t);
+                    log.info("User {} updated task {}", event.getUsername(), event.getTaskId());
+                })
                 .then();
     }
 
     private Mono<Void> handleDelete(TaskEvent event) {
         return taskRepository.findByTaskId(event.getTaskId())
                 .switchIfEmpty(Mono.error(new TaskNotFoundException("Task not found: " + event.getTaskId())))
-                .flatMap(task -> taskRepository.delete(task)
-                        .doOnSuccess(v -> log.info("Task deleted from DB: {}", task.getTaskId()))
+                .flatMap(task ->
+                        taskRepository.delete(task)
+                        .doOnSuccess(v -> {
+                            log.info("Task deleted from DB: {} by user: {}",
+                                    task.getTaskId(), event.getUsername());
+                            log.info("User {} deleted task {}", event.getUsername(), event.getTaskId());
+                        })
                 );
     }
 }

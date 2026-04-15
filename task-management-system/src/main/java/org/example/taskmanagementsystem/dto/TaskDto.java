@@ -24,4 +24,6 @@ public class TaskDto {
     private LocalDate dueDate;
     private Date createdAt;
     private Date updatedAt;
+    private String createdBy;
+    private String updatedBy;
 }

@@ -4,24 +4,24 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="bde5de3d-5805-4c9f-9d4e-3f5890f8ad22" name="Changes" comment="modify response status">
+    <list default="true" id="bde5de3d-5805-4c9f-9d4e-3f5890f8ad22" name="Changes" comment="- modify readme and screenshots&#10;- change from NotFoundException to TaskNotFoundException">
+      <change afterPath="$PROJECT_DIR$/task-management-system/keycloak/import/realm-export.json" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/task-management-system/src/main/java/org/example/taskmanagementsystem/security/KeycloakJwtAuthenticationConverter.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/task-management-system/src/main/java/org/example/taskmanagementsystem/security/SecurityConfig.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/task-management-system/src/test/java/org/example/taskmanagementsystem/SecurityIntegrationTest.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/compiler.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/compiler.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/modules.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/modules.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/vcs.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ss/BadRequestException_400.png" beforeDir="false" afterPath="$PROJECT_DIR$/ss/BadRequestException_400.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ss/DELETE_ValidTask.png" beforeDir="false" afterPath="$PROJECT_DIR$/ss/DELETE_ValidTask.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ss/GET_AllTasks.png" beforeDir="false" afterPath="$PROJECT_DIR$/ss/GET_AllTasks.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ss/GET_TaskByTaskID.png" beforeDir="false" afterPath="$PROJECT_DIR$/ss/GET_TaskByTaskID.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ss/NotFoundException_404.png" beforeDir="false" afterPath="$PROJECT_DIR$/ss/NotFoundException_404.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ss/POST_NewTask.png" beforeDir="false" afterPath="$PROJECT_DIR$/ss/POST_NewTask.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ss/PUT_ValidTask.png" beforeDir="false" afterPath="$PROJECT_DIR$/ss/PUT_ValidTask.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/task-management-system/src/main/java/org/example/taskmanagementsystem/exception/BadRequestException.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/task-management-system/docker-compose.yml" beforeDir="false" afterPath="$PROJECT_DIR$/task-management-system/docker-compose.yml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/task-management-system/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/task-management-system/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/task-management-system/src/main/java/org/example/taskmanagementsystem/controller/TaskController.java" beforeDir="false" afterPath="$PROJECT_DIR$/task-management-system/src/main/java/org/example/taskmanagementsystem/controller/TaskController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/task-management-system/src/main/java/org/example/taskmanagementsystem/dto/TaskDto.java" beforeDir="false" afterPath="$PROJECT_DIR$/task-management-system/src/main/java/org/example/taskmanagementsystem/dto/TaskDto.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/task-management-system/src/main/java/org/example/taskmanagementsystem/exception/GlobalExceptionHandler.java" beforeDir="false" afterPath="$PROJECT_DIR$/task-management-system/src/main/java/org/example/taskmanagementsystem/exception/GlobalExceptionHandler.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/task-management-system/src/main/java/org/example/taskmanagementsystem/exception/NotFoundException.java" beforeDir="false" afterPath="$PROJECT_DIR$/task-management-system/src/main/java/org/example/taskmanagementsystem/exception/TaskNotFoundException.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/task-management-system/src/main/java/org/example/taskmanagementsystem/kafka/TaskEvent.java" beforeDir="false" afterPath="$PROJECT_DIR$/task-management-system/src/main/java/org/example/taskmanagementsystem/kafka/TaskEvent.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/task-management-system/src/main/java/org/example/taskmanagementsystem/kafka/TaskEventConsumer.java" beforeDir="false" afterPath="$PROJECT_DIR$/task-management-system/src/main/java/org/example/taskmanagementsystem/kafka/TaskEventConsumer.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/task-management-system/src/main/java/org/example/taskmanagementsystem/model/Task.java" beforeDir="false" afterPath="$PROJECT_DIR$/task-management-system/src/main/java/org/example/taskmanagementsystem/model/Task.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/task-management-system/src/main/java/org/example/taskmanagementsystem/service/TaskService.java" beforeDir="false" afterPath="$PROJECT_DIR$/task-management-system/src/main/java/org/example/taskmanagementsystem/service/TaskService.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/task-management-system/src/main/java/org/example/taskmanagementsystem/service/impl/TaskServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/task-management-system/src/main/java/org/example/taskmanagementsystem/service/impl/TaskServiceImpl.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/task-management-system/src/main/resources/application.properties" beforeDir="false" afterPath="$PROJECT_DIR$/task-management-system/src/main/resources/application.properties" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -31,6 +31,7 @@
   <component name="CopilotPersistence">
     <persistenceIdMap>
       <entry key="_C:/Users/sng/task-management-system" value="3Ap8t7qa4I2H0bxcNEivUta7uwc" />
+      <entry key="_C:/Users/sng/task-management-system/task-management-system" value="3BmRecNF4MKnsmi065EY5we3zLY" />
     </persistenceIdMap>
   </component>
   <component name="CopilotUserSelectedModel">
@@ -48,6 +49,11 @@
     </option>
   </component>
   <component name="Git.Settings">
+    <option name="RECENT_BRANCH_BY_REPOSITORY">
+      <map>
+        <entry key="$PROJECT_DIR$" value="main" />
+      </map>
+    </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
   <component name="MavenImportPreferences">
@@ -71,6 +77,8 @@
   <component name="PropertiesComponent">{
   &quot;keyToString&quot;: {
     &quot;Application.TaskManagementSystemApplication.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.All in task-management-system.executor&quot;: &quot;Coverage&quot;,
+    &quot;JUnit.SecurityIntegrationTest.executor&quot;: &quot;Run&quot;,
     &quot;Maven.task-management-system [clean,package].executor&quot;: &quot;Run&quot;,
     &quot;Maven.task-management-system [clean].executor&quot;: &quot;Run&quot;,
     &quot;Maven.task-management-system [package].executor&quot;: &quot;Run&quot;,
@@ -81,7 +89,7 @@
     &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
     &quot;SHARE_PROJECT_CONFIGURATION_FILES&quot;: &quot;true&quot;,
     &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;task-management-system-keycloak&quot;,
     &quot;ignore.virus.scanning.warn.message&quot;: &quot;true&quot;,
     &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
     &quot;last_opened_file_path&quot;: &quot;C:/Users/sng/task-management-system&quot;,
@@ -99,6 +107,7 @@
 }</component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
+      <recent name="C:\Users\sng\task-management-system\task-management-system\keycloak\import" />
       <recent name="C:\Users\sng\task-management-system\task-management-system" />
     </key>
     <key name="MoveFile.RECENT_KEYS">
@@ -110,7 +119,7 @@
       <command value="mvn clean package" />
     </option>
   </component>
-  <component name="RunManager" selected="Application.TaskManagementSystemApplication">
+  <component name="RunManager" selected="JUnit.All in task-management-system">
     <configuration name="TaskManagementSystemApplication" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
       <option name="MAIN_CLASS_NAME" value="org.example.taskmanagementsystem.TaskManagementSystemApplication" />
       <module name="task-management-system" />
@@ -124,6 +133,29 @@
         <option name="Make" enabled="true" />
       </method>
     </configuration>
+    <configuration name="All in task-management-system" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="task-management-system" />
+      <option name="PACKAGE_NAME" value="" />
+      <option name="TEST_OBJECT" value="package" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="SecurityIntegrationTest" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="task-management-system" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="org.example.taskmanagementsystem.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <option name="PACKAGE_NAME" value="org.example.taskmanagementsystem" />
+      <option name="MAIN_CLASS_NAME" value="org.example.taskmanagementsystem.SecurityIntegrationTest" />
+      <option name="TEST_OBJECT" value="class" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
     <configuration name="TaskManagementSystemApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
       <module name="task-management-system" />
       <option name="SPRING_BOOT_MAIN_CLASS" value="org.example.taskmanagementsystem.TaskManagementSystemApplication" />
@@ -133,6 +165,8 @@
     </configuration>
     <recent_temporary>
       <list>
+        <item itemvalue="JUnit.All in task-management-system" />
+        <item itemvalue="JUnit.SecurityIntegrationTest" />
         <item itemvalue="Application.TaskManagementSystemApplication" />
       </list>
     </recent_temporary>
@@ -164,7 +198,18 @@
       <workItem from="1774834535699" duration="121000" />
       <workItem from="1774840149296" duration="695000" />
       <workItem from="1774854390341" duration="443000" />
-      <workItem from="1774924182663" duration="8910000" />
+      <workItem from="1774924182663" duration="9153000" />
+      <workItem from="1775092353688" duration="8605000" />
+      <workItem from="1775112893754" duration="934000" />
+      <workItem from="1775445547807" duration="1397000" />
+      <workItem from="1775532111105" duration="2087000" />
+      <workItem from="1775552328851" duration="17000" />
+      <workItem from="1775704998221" duration="88000" />
+      <workItem from="1775721116902" duration="4793000" />
+      <workItem from="1775783806080" duration="23520000" />
+      <workItem from="1776043008529" duration="9782000" />
+      <workItem from="1776129396751" duration="2394000" />
+      <workItem from="1776215407145" duration="1819000" />
     </task>
     <task id="LOCAL-00001" summary="exception handling logging">
       <option name="closed" value="true" />
@@ -198,7 +243,15 @@
       <option name="project" value="LOCAL" />
       <updated>1774494146679</updated>
     </task>
-    <option name="localTasksCounter" value="5" />
+    <task id="LOCAL-00005" summary="- modify readme and screenshots&#10;- change from NotFoundException to TaskNotFoundException">
+      <option name="closed" value="true" />
+      <created>1774938669097</created>
+      <option name="number" value="00005" />
+      <option name="presentableId" value="LOCAL-00005" />
+      <option name="project" value="LOCAL" />
+      <updated>1774938669097</updated>
+    </task>
+    <option name="localTasksCounter" value="6" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -220,7 +273,11 @@
     <MESSAGE value="- change the kafka to event-driven architecture (api call -&gt; publish -&gt; consumer -&gt; mongodb)&#10;- dockerize the application&#10;- apply timezone" />
     <MESSAGE value="change to reactive programming&#10;- use Mono, Flux, flatMap, subscribe&#10;- change from mvc to webflux" />
     <MESSAGE value="modify response status" />
-    <option name="LAST_COMMIT_MESSAGE" value="modify response status" />
+    <MESSAGE value="- modify readme and screenshots&#10;- change from NotFoundException to TaskNotFoundException" />
+    <option name="LAST_COMMIT_MESSAGE" value="- modify readme and screenshots&#10;- change from NotFoundException to TaskNotFoundException" />
+  </component>
+  <component name="com.intellij.coverage.CoverageDataManagerImpl">
+    <SUITE FILE_PATH="coverage/task_management_system$All_in_task_management_system.ic" NAME="All in task-management-system Coverage Results" MODIFIED="1776052057516" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
   </component>
   <component name="github-copilot-workspace">
     <instructionFileLocations>
