@@ -1,0 +1,8 @@
+.priority-badge {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 9px;
+    border-radius: 99px;
+    background: var(--priority-bg-color);
+    color: var(--priority-bg-text-color);
+}

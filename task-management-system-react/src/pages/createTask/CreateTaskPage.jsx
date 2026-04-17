@@ -1,0 +1,136 @@
+import { useState, useContext } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { Header } from '../../components/Header';
+import './CreateTaskPage.css';
+import { createTask } from '../../api/taskApi';
+import { AuthContext } from 'react-oauth2-code-pkce';
+import { TaskPriority } from '../../constants/taskPriority';
+
+export function CreateTaskPage() {
+    const { token } = useContext(AuthContext);
+
+    const navigate = useNavigate();
+
+    const [formData, setFormData] = useState({
+        title: '',
+        description: '',
+        priority: TaskPriority.LOW,
+        dueDate: new Date().toISOString().split('T')[0] // Default to today
+    });
+
+    const [errors, setErrors] = useState({});
+
+    const handleChange = (e) => {
+        const { name, value } = e.target;
+        setFormData(prev => ({ ...prev, [name]: value }));
+
+        if (errors[name]) {
+            const alphanumericRegex = /^[a-zA-Z0-9][a-zA-Z0-9 ]*$/;
+            let isValid = true;
+
+            if (name === 'title' || name === 'description') {
+                isValid = value.trim() !== '' && alphanumericRegex.test(value);
+            }
+
+            if (name === 'dueDate') {
+                const selectedDate = new Date(value);
+                const today = new Date();
+                today.setHours(0, 0, 0, 0);
+                isValid = selectedDate >= today;
+            }
+
+            if (isValid) {
+                setErrors(prev => {
+                    const newErrors = { ...prev };
+                    delete newErrors[name]; // Remove the error key
+                    return newErrors;
+                });
+            }
+        }
+    };
+
+    const handleCreate = async (e) => {
+        e.preventDefault();
+        
+        const confirmCreate = window.confirm("Are you sure you want to create this task?");
+        
+        if (!confirmCreate) return;
+
+        try {
+            await createTask(formData, token);
+            navigate('/');
+        } catch (error) {
+            if (error.response?.data?.errors) {
+                console.log(error.response.data.errors)
+                setErrors(error.response.data.errors);
+            }
+            console.error(error);
+        }
+
+    };
+
+    return (
+        <div className="create-task-page">
+            <Header />
+            <div className="create-container">
+                <div className="create-header">
+                    <button className="back-btn" onClick={() => navigate('/')}>← Back</button>
+                    <h1 className="page-title">Create New Task</h1>
+                </div>
+
+                <form className="create-card" onSubmit={handleCreate}>
+                    <div className="form-group">
+                        <label>Task Title</label>
+                        <input
+                            type="text"
+                            name="title"
+                            placeholder="e.g., Design System Update"
+                            value={formData.title}
+                            onChange={handleChange}
+                            className={`create-input ${errors.title ? 'input-error' : ''}`}
+                        />
+                        {errors.title && <span className="error-text">{errors.title}</span>}
+                    </div>
+
+                    <div className="form-row">
+                        <div className="form-group">
+                            <label>Priority</label>
+                            <select name="priority" value={formData.priority} onChange={handleChange}>
+                                {Object.values(TaskPriority).map(p => <option key={p} value={p}>{p}</option>)}
+                            </select>
+                        </div>
+                        <div className="form-group">
+                            <label>Due Date</label>
+                            <input
+                                type="date"
+                                name="dueDate"
+                                value={formData.dueDate}
+                                onChange={handleChange}
+                                className={`create-input ${errors.dueDate ? 'input-error' : ''}`}
+                            />
+                            {errors.dueDate && <span className="error-text">{errors.dueDate}</span>}
+                        </div>
+                    </div>
+
+                    <div className="form-group">
+                        <label>Description</label>
+                        <textarea
+                            name="description"
+                            placeholder="Add more details about this task..."
+                            value={formData.description}
+                            onChange={handleChange}
+                            rows="6"
+                            className={`create-input ${errors.description ? 'input-error' : ''}`}
+                        />
+                        {errors.description && <span className="error-text">{errors.description}</span>}
+                    </div>
+
+                    <div className="create-actions">
+                        <button type="button" className="cancel-btn" onClick={() => navigate('/')}>Cancel</button>
+                        <button type="submit" className="submit-btn">Create Task</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    );
+}

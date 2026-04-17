@@ -1,0 +1,119 @@
+.create-task-page {
+    .create-container {
+        max-width: 750px;
+        margin: 40px auto;
+        padding: 0 20px;
+    }
+
+    .create-header {
+        margin-bottom: 24px;
+    }
+
+    .page-title {
+        font-size: 24px;
+        font-weight: 800;
+        color: #111827;
+        margin-top: 8px;
+    }
+
+    .create-card {
+        background: #ffffff;
+        padding: 40px;
+        border-radius: 16px;
+        border: 1px solid #e5e7eb;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    }
+
+    .form-group {
+        margin-bottom: 20px;
+    }
+
+    .form-group label {
+        display: block;
+        font-size: 12px;
+        font-weight: 700;
+        color: #9ca3af;
+        text-transform: uppercase;
+        margin-bottom: 8px;
+        letter-spacing: 0.5px;
+    }
+
+    .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 16px;
+    }
+
+    .create-input,
+    select,
+    textarea {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid #d1d5db;
+        border-radius: 8px;
+        font-size: 15px;
+        cursor: pointer;
+        transition: all 0.2s;
+    }
+
+    .create-input:focus,
+    select:focus,
+    textarea:focus {
+        cursor: text;
+        outline: none;
+        border-color: #2563eb;
+        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    }
+
+    .create-input.input-error {
+        border-color: #ef4444;
+        background-color: #fef2f2;
+    }
+
+    .error-text {
+        color: #ef4444;
+        font-size: 11px;
+        font-weight: 600;
+        margin-top: 4px;
+        display: block;
+    }
+
+    .create-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 12px;
+        margin-top: 32px;
+        padding-top: 24px;
+        border-top: 1px solid #f3f4f6;
+    }
+
+    .submit-btn {
+        background: #059669;
+        color: #ffffff;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 8px;
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+    .submit-btn:hover {
+        background: #01855b;
+        box-shadow: 0 5px 10px rgba(0, 0, 0, 0.08);
+    }
+
+    .cancel-btn {
+        background: #ffffff;
+        color: #4b5563;
+        border: 1px solid #d1d5db;
+        padding: 12px 24px;
+        border-radius: 8px;
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+    .cancel-btn:hover {
+        background: #fafafa;
+        box-shadow: 0 5px 10px rgba(0, 0, 0, 0.08);
+    }
+}

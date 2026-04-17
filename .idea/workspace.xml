@@ -4,24 +4,9 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="bde5de3d-5805-4c9f-9d4e-3f5890f8ad22" name="Changes" comment="- modify readme and screenshots&#10;- change from NotFoundException to TaskNotFoundException">
-      <change afterPath="$PROJECT_DIR$/task-management-system/keycloak/import/realm-export.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/task-management-system/src/main/java/org/example/taskmanagementsystem/security/KeycloakJwtAuthenticationConverter.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/task-management-system/src/main/java/org/example/taskmanagementsystem/security/SecurityConfig.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/task-management-system/src/test/java/org/example/taskmanagementsystem/SecurityIntegrationTest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/compiler.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/compiler.xml" afterDir="false" />
+    <list default="true" id="bde5de3d-5805-4c9f-9d4e-3f5890f8ad22" name="Changes" comment="- backend security integration (Keycloak)&#10;- add attributes: createdBy, updatedBy&#10;- 401 and 403 error handling&#10;- backend integration test (authentication, role-based authorization, ownership validation, secured controller behaviour)&#10;- preconfigured Keycloak using realm import">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/task-management-system/docker-compose.yml" beforeDir="false" afterPath="$PROJECT_DIR$/task-management-system/docker-compose.yml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/task-management-system/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/task-management-system/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/task-management-system/src/main/java/org/example/taskmanagementsystem/controller/TaskController.java" beforeDir="false" afterPath="$PROJECT_DIR$/task-management-system/src/main/java/org/example/taskmanagementsystem/controller/TaskController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/task-management-system/src/main/java/org/example/taskmanagementsystem/dto/TaskDto.java" beforeDir="false" afterPath="$PROJECT_DIR$/task-management-system/src/main/java/org/example/taskmanagementsystem/dto/TaskDto.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/task-management-system/src/main/java/org/example/taskmanagementsystem/exception/GlobalExceptionHandler.java" beforeDir="false" afterPath="$PROJECT_DIR$/task-management-system/src/main/java/org/example/taskmanagementsystem/exception/GlobalExceptionHandler.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/task-management-system/src/main/java/org/example/taskmanagementsystem/kafka/TaskEvent.java" beforeDir="false" afterPath="$PROJECT_DIR$/task-management-system/src/main/java/org/example/taskmanagementsystem/kafka/TaskEvent.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/task-management-system/src/main/java/org/example/taskmanagementsystem/kafka/TaskEventConsumer.java" beforeDir="false" afterPath="$PROJECT_DIR$/task-management-system/src/main/java/org/example/taskmanagementsystem/kafka/TaskEventConsumer.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/task-management-system/src/main/java/org/example/taskmanagementsystem/model/Task.java" beforeDir="false" afterPath="$PROJECT_DIR$/task-management-system/src/main/java/org/example/taskmanagementsystem/model/Task.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/task-management-system/src/main/java/org/example/taskmanagementsystem/service/TaskService.java" beforeDir="false" afterPath="$PROJECT_DIR$/task-management-system/src/main/java/org/example/taskmanagementsystem/service/TaskService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/task-management-system/src/main/java/org/example/taskmanagementsystem/service/impl/TaskServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/task-management-system/src/main/java/org/example/taskmanagementsystem/service/impl/TaskServiceImpl.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/task-management-system/src/main/resources/application.properties" beforeDir="false" afterPath="$PROJECT_DIR$/task-management-system/src/main/resources/application.properties" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -209,7 +194,9 @@
       <workItem from="1775783806080" duration="23520000" />
       <workItem from="1776043008529" duration="9782000" />
       <workItem from="1776129396751" duration="2394000" />
-      <workItem from="1776215407145" duration="1819000" />
+      <workItem from="1776215407145" duration="10829000" />
+      <workItem from="1776302355647" duration="7939000" />
+      <workItem from="1776396523689" duration="9751000" />
     </task>
     <task id="LOCAL-00001" summary="exception handling logging">
       <option name="closed" value="true" />
@@ -251,7 +238,15 @@
       <option name="project" value="LOCAL" />
       <updated>1774938669097</updated>
     </task>
-    <option name="localTasksCounter" value="6" />
+    <task id="LOCAL-00006" summary="- backend security integration (Keycloak)&#10;- add attributes: createdBy, updatedBy&#10;- 401 and 403 error handling&#10;- backend integration test (authentication, role-based authorization, ownership validation, secured controller behaviour)&#10;- preconfigured Keycloak using realm import">
+      <option name="closed" value="true" />
+      <created>1776220320818</created>
+      <option name="number" value="00006" />
+      <option name="presentableId" value="LOCAL-00006" />
+      <option name="project" value="LOCAL" />
+      <updated>1776220320818</updated>
+    </task>
+    <option name="localTasksCounter" value="7" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -274,7 +269,8 @@
     <MESSAGE value="change to reactive programming&#10;- use Mono, Flux, flatMap, subscribe&#10;- change from mvc to webflux" />
     <MESSAGE value="modify response status" />
     <MESSAGE value="- modify readme and screenshots&#10;- change from NotFoundException to TaskNotFoundException" />
-    <option name="LAST_COMMIT_MESSAGE" value="- modify readme and screenshots&#10;- change from NotFoundException to TaskNotFoundException" />
+    <MESSAGE value="- backend security integration (Keycloak)&#10;- add attributes: createdBy, updatedBy&#10;- 401 and 403 error handling&#10;- backend integration test (authentication, role-based authorization, ownership validation, secured controller behaviour)&#10;- preconfigured Keycloak using realm import" />
+    <option name="LAST_COMMIT_MESSAGE" value="- backend security integration (Keycloak)&#10;- add attributes: createdBy, updatedBy&#10;- 401 and 403 error handling&#10;- backend integration test (authentication, role-based authorization, ownership validation, secured controller behaviour)&#10;- preconfigured Keycloak using realm import" />
   </component>
   <component name="com.intellij.coverage.CoverageDataManagerImpl">
     <SUITE FILE_PATH="coverage/task_management_system$All_in_task_management_system.ic" NAME="All in task-management-system Coverage Results" MODIFIED="1776052057516" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
