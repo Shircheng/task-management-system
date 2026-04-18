@@ -32,7 +32,7 @@
 
     .create-task-btn:hover {
         background: #1556e0;
-        box-shadow: 0 5px 10px rgba(0,0,0,0.08);
+        box-shadow: 0 5px 10px rgba(0, 0, 0, 0.08);
     }
 
     .all-tasks-label {
@@ -45,6 +45,16 @@
         margin-left: 20px;
     }
 
+    .loading-container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        height: 300px;
+        gap: 12px;
+        color: #888888;
+    }
+    
     .tasks-columns {
         display: grid;
         grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -103,7 +113,7 @@
 
     .task-card:hover {
         background: #f6f9fd;
-        box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
     }
 
     .task-title {

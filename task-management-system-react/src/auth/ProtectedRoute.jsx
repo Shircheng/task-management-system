@@ -1,25 +1,23 @@
 import { Navigate, Outlet } from "react-router-dom";
 import { useContext } from 'react';
 import { AuthContext } from 'react-oauth2-code-pkce';
+import { canAccessApp } from './permission';
 
-export function ProtectedRoute({ requiredRoles = [] }) {
+export function ProtectedRoute() {
     const { token, tokenData, loginInProgress, logIn } = useContext(AuthContext);
 
     if (loginInProgress) {
-        return <div>Loading...</div>
+        return <div className="loading-message">Loading...</div>;
     }
 
     if (!token || !tokenData) {
         logIn();
-        return <div>Redirecting to login...</div>;
+        return <div className="loading-message">Redirecting to login...</div>;
     }
 
     const roles = tokenData?.realm_access?.roles ?? [];
 
-    const hasAccess = requiredRoles.length === 0 || 
-        requiredRoles.some(role => roles.includes(role));
-
-    if (!hasAccess) {
+    if (!canAccessApp(roles)) {
         return <Navigate to="/unauthorized" replace />;
     }
 

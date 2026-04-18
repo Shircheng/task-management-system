@@ -1,7 +1,6 @@
 import { useState, useContext, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 
-import { Header } from '../../components/Header';
 import { TaskStatus } from '../../constants/taskStatus';
 import { TaskPriority } from '../../constants/taskPriority';
 import { PriorityBadge } from '../../components/PriorityBadge';
@@ -13,6 +12,7 @@ import { AuthContext } from 'react-oauth2-code-pkce';
 import { isOwnerOrAdmin } from '../../auth/permission'
 
 import './TaskDetailsPage.css';
+import Swal from 'sweetalert2';
 
 export function TaskDetailsPage() {
     const { token, tokenData } = useContext(AuthContext);
@@ -61,7 +61,7 @@ export function TaskDetailsPage() {
             const alphanumericRegex = /^[a-zA-Z0-9][a-zA-Z0-9 ]*$/;
             let isValid = true;
 
-            if (name === 'title' || name === 'description') {
+            if (name === 'title') {
                 isValid = value.trim() !== '' && alphanumericRegex.test(value);
             }
 
@@ -83,18 +83,32 @@ export function TaskDetailsPage() {
     };
 
     const handleSave = async () => {
-        const confirmUpdate = window.confirm("Are you sure you want to update this task?");
-        if (!confirmUpdate) return;
+        const result = await Swal.fire({
+            text: "Are you sure to update this task?",
+            icon: "question",
+            showCancelButton: true,
+            confirmButtonColor: "#3085d6",
+            cancelButtonColor: "#8f8f8f",
+            confirmButtonText: "Yes, update it!"
+        });
+
+        if (!result.isConfirmed) return;
 
         try {
             await updateTask(taskId, formData, token);
+
+            if (result.isConfirmed) await Swal.fire({
+                text: "The task has been updated!",
+                icon: "success",
+                timer: 2000,
+                showConfirmButton: false
+            });
 
             setRefreshTrigger(prev => !prev);
             setIsEditing(false);
 
         } catch (error) {
             if (error.response?.data?.errors) {
-                console.log(error.response.data.errors)
                 setErrors(error.response.data.errors);
             }
             console.error(error);
@@ -103,12 +117,27 @@ export function TaskDetailsPage() {
     };
 
     const handleDelete = async () => {
-        const confirmDelete = window.confirm("Are you sure you want to delete this task?");
-        if (!confirmDelete) return;
+        const result = await Swal.fire({
+            text: "Are you sure to delete this task?",
+            icon: "warning",
+            showCancelButton: true,
+            confirmButtonColor: "#dd3333",
+            cancelButtonColor: "#8f8f8f",
+            confirmButtonText: "Yes, delete it!"
+        });
+
+        if (!result.isConfirmed) return;
 
         try {
             await deleteTask(taskId, token);
-            
+
+            if (result.isConfirmed) await Swal.fire({
+                text: "The task has been deleted!",
+                icon: "success",
+                timer: 2000,
+                showConfirmButton: false
+            });
+
             navigate('/');
         } catch (error) {
             if (error.response?.data?.errors) {
@@ -118,8 +147,8 @@ export function TaskDetailsPage() {
         }
     };
 
-    if (loading) return <div className="not-found">Loading...</div>;
-    if (!task || !formData) return <div className="not-found">Task not found</div>;
+    if (loading) return <div className="loading-message">Loading...</div>;
+    if (!task || !formData) return <div className="not-found-message">Task not found</div>;
 
     const status = TASKS_COLUMNS.find(
         col => col.status === formData.status
@@ -129,7 +158,6 @@ export function TaskDetailsPage() {
 
     return (
         <div className="task-details-page">
-            <Header />
             <div className="details-container">
                 <div className="details-header">
                     <button className="back-btn" onClick={() => navigate('/')}>← Back</button>
@@ -146,7 +174,12 @@ export function TaskDetailsPage() {
                             </div>
                         ) : (
                             <div className="edit-actions">
-                                <button className="cancel-btn" onClick={() => setIsEditing(false)}>Cancel</button>
+                                <button className="cancel-btn" 
+                                onClick={() => {
+                                    setFormData(task); 
+                                    setErrors({});
+                                    setIsEditing(false)
+                                }}>Cancel</button>
                                 <button className="save-btn" onClick={handleSave}>Save Changes</button>
                             </div>
                         )

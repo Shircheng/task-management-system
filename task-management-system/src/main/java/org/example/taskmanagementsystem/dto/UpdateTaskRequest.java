@@ -17,7 +17,6 @@ public class UpdateTaskRequest {
     @Pattern(regexp = "^[a-zA-Z0-9][a-zA-Z0-9 ]*$", message = "Title must be alphanumeric")
     private String title;
 
-    @Pattern(regexp = "^[a-zA-Z0-9][a-zA-Z0-9 ]*$", message = "Description must be alphanumeric")
     private String description;
 
     private TaskStatus status;

@@ -1,10 +1,10 @@
 import { useState, useContext } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Header } from '../../components/Header';
 import './CreateTaskPage.css';
 import { createTask } from '../../api/taskApi';
 import { AuthContext } from 'react-oauth2-code-pkce';
 import { TaskPriority } from '../../constants/taskPriority';
+import Swal from 'sweetalert2'
 
 export function CreateTaskPage() {
     const { token } = useContext(AuthContext);
@@ -28,7 +28,7 @@ export function CreateTaskPage() {
             const alphanumericRegex = /^[a-zA-Z0-9][a-zA-Z0-9 ]*$/;
             let isValid = true;
 
-            if (name === 'title' || name === 'description') {
+            if (name === 'title') {
                 isValid = value.trim() !== '' && alphanumericRegex.test(value);
             }
 
@@ -51,13 +51,28 @@ export function CreateTaskPage() {
 
     const handleCreate = async (e) => {
         e.preventDefault();
-        
-        const confirmCreate = window.confirm("Are you sure you want to create this task?");
-        
-        if (!confirmCreate) return;
+
+        const result = await Swal.fire({
+            text: "Are you sure to create this task?",
+            icon: "question",
+            showCancelButton: true,
+            confirmButtonColor: "#3085d6",
+            cancelButtonColor: "#8f8f8f",
+            confirmButtonText: "Yes, create it!"
+        });
+
+        if (!result.isConfirmed) return;
 
         try {
             await createTask(formData, token);
+
+            if (result.isConfirmed) await Swal.fire({
+                text: "New task has been created!",
+                icon: "success",
+                timer: 2000,
+                showConfirmButton: false
+            });
+
             navigate('/');
         } catch (error) {
             if (error.response?.data?.errors) {
@@ -71,7 +86,6 @@ export function CreateTaskPage() {
 
     return (
         <div className="create-task-page">
-            <Header />
             <div className="create-container">
                 <div className="create-header">
                     <button className="back-btn" onClick={() => navigate('/')}>← Back</button>

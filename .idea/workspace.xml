@@ -6,7 +6,20 @@
   <component name="ChangeListManager">
     <list default="true" id="bde5de3d-5805-4c9f-9d4e-3f5890f8ad22" name="Changes" comment="- backend security integration (Keycloak)&#10;- add attributes: createdBy, updatedBy&#10;- 401 and 403 error handling&#10;- backend integration test (authentication, role-based authorization, ownership validation, secured controller behaviour)&#10;- preconfigured Keycloak using realm import">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/task-management-system/docker-compose.yml" beforeDir="false" afterPath="$PROJECT_DIR$/task-management-system/docker-compose.yml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/task-management-system-react/package-lock.json" beforeDir="false" afterPath="$PROJECT_DIR$/task-management-system-react/package-lock.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/task-management-system-react/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/task-management-system-react/package.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/task-management-system-react/src/App.css" beforeDir="false" afterPath="$PROJECT_DIR$/task-management-system-react/src/App.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/task-management-system-react/src/App.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/task-management-system-react/src/App.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/task-management-system-react/src/auth/ProtectedRoute.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/task-management-system-react/src/auth/ProtectedRoute.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/task-management-system-react/src/components/Header.css" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/task-management-system-react/src/components/Header.jsx" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/task-management-system-react/src/layouts/AppLayout.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/task-management-system-react/src/layouts/AppLayout.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/task-management-system-react/src/pages/createTask/CreateTaskPage.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/task-management-system-react/src/pages/createTask/CreateTaskPage.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/task-management-system-react/src/pages/home/HomePage.css" beforeDir="false" afterPath="$PROJECT_DIR$/task-management-system-react/src/pages/home/HomePage.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/task-management-system-react/src/pages/home/HomePage.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/task-management-system-react/src/pages/home/HomePage.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/task-management-system-react/src/pages/taskDetails/TaskDetailsPage.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/task-management-system-react/src/pages/taskDetails/TaskDetailsPage.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/task-management-system/src/main/java/org/example/taskmanagementsystem/dto/CreateTaskRequest.java" beforeDir="false" afterPath="$PROJECT_DIR$/task-management-system/src/main/java/org/example/taskmanagementsystem/dto/CreateTaskRequest.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/task-management-system/src/main/java/org/example/taskmanagementsystem/dto/UpdateTaskRequest.java" beforeDir="false" afterPath="$PROJECT_DIR$/task-management-system/src/main/java/org/example/taskmanagementsystem/dto/UpdateTaskRequest.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -196,7 +209,8 @@
       <workItem from="1776129396751" duration="2394000" />
       <workItem from="1776215407145" duration="10829000" />
       <workItem from="1776302355647" duration="7939000" />
-      <workItem from="1776396523689" duration="9751000" />
+      <workItem from="1776396523689" duration="10076000" />
+      <workItem from="1776499540277" duration="3119000" />
     </task>
     <task id="LOCAL-00001" summary="exception handling logging">
       <option name="closed" value="true" />
