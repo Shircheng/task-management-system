@@ -22,21 +22,37 @@ public class KeycloakJwtAuthenticationConverter implements Converter<Jwt, Mono<A
     @Override
     public Mono<AbstractAuthenticationToken> convert(@NonNull Jwt jwt) {
         String username = jwt.getClaimAsString("preferred_username");
-        log.info("Authentication flow: Successfully mapped Keycloak token for user '{}'", username);
+        log.info("Security: Processing JWT token for user '{}'", username);
 
         // Extract default Spring scopes
         JwtGrantedAuthoritiesConverter defaultAuthoritiesConverter = new JwtGrantedAuthoritiesConverter();
-        Collection<GrantedAuthority> authorities = defaultAuthoritiesConverter.convert(jwt);
+        Collection<GrantedAuthority> defaultAuthorities = defaultAuthoritiesConverter.convert(jwt);
+        log.debug("Security: Default Spring authorities for '{}': {}", username, defaultAuthorities);
 
         // Extract Keycloak roles
         Map<String, Object> realmAccess = jwt.getClaim("realm_access");
-        if (realmAccess != null && realmAccess.get("roles") instanceof Collection<?> roles) {
+
+        if (realmAccess == null) {
+            log.warn("Security: No realm_access claim found in JWT for user '{}' - no roles will be assigned", username);
+            return Mono.just(new JwtAuthenticationToken(jwt, defaultAuthorities, username));
+        }
+
+        Collection<GrantedAuthority> authorities = defaultAuthorities;
+
+        if (realmAccess.get("roles") instanceof Collection<?> roles) {
             List<GrantedAuthority> mappedRoles = roles.stream()
                     .map(role -> new SimpleGrantedAuthority("ROLE_" + String.valueOf(role).toUpperCase()))
                     .collect(Collectors.toList());
 
             authorities = Stream.concat(authorities.stream(), mappedRoles.stream()).collect(Collectors.toSet());
+        } else {
+            log.warn("Security: realm_access.roles is missing or not a collection for user '{}'", username);
         }
+
+        log.info("Security: Successfully authenticated user '{}' with authorities: {}", username,
+                authorities.stream()
+                        .map(GrantedAuthority::getAuthority)
+                        .collect(Collectors.toList()));
 
         // Return the token with the combined authorities
         return Mono.just(new JwtAuthenticationToken(jwt, authorities, jwt.getClaimAsString("preferred_username")));

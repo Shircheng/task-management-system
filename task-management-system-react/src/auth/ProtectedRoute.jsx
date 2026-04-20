@@ -18,7 +18,7 @@ export function ProtectedRoute() {
     const roles = tokenData?.realm_access?.roles ?? [];
 
     if (!canAccessApp(roles)) {
-        return <Navigate to="/unauthorized" replace />;
+        return <Navigate to="/forbidden" replace />;
     }
 
     return <Outlet />;

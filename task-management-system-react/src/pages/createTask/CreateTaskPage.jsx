@@ -76,16 +76,14 @@ export function CreateTaskPage() {
             navigate('/');
         } catch (error) {
             if (error.response?.data?.errors) {
-                console.log(error.response.data.errors)
                 setErrors(error.response.data.errors);
             }
-            console.error(error);
         }
 
     };
 
     return (
-        <div className="create-task-page">
+        <div className="create-task-page" data-testid="create-task-page">
             <div className="create-container">
                 <div className="create-header">
                     <button className="back-btn" onClick={() => navigate('/')}>← Back</button>
@@ -94,8 +92,9 @@ export function CreateTaskPage() {
 
                 <form className="create-card" onSubmit={handleCreate}>
                     <div className="form-group">
-                        <label>Task Title</label>
+                        <label htmlFor='title'>Task Title</label>
                         <input
+                            id="title"
                             type="text"
                             name="title"
                             placeholder="e.g., Design System Update"
@@ -108,14 +107,15 @@ export function CreateTaskPage() {
 
                     <div className="form-row">
                         <div className="form-group">
-                            <label>Priority</label>
-                            <select name="priority" value={formData.priority} onChange={handleChange}>
+                            <label htmlFor='priority'>Priority</label>
+                            <select id="priority" name="priority" value={formData.priority} onChange={handleChange}>
                                 {Object.values(TaskPriority).map(p => <option key={p} value={p}>{p}</option>)}
                             </select>
                         </div>
                         <div className="form-group">
-                            <label>Due Date</label>
+                            <label htmlFor='dueDate'>Due Date</label>
                             <input
+                                id="dueDate"
                                 type="date"
                                 name="dueDate"
                                 value={formData.dueDate}
@@ -127,8 +127,9 @@ export function CreateTaskPage() {
                     </div>
 
                     <div className="form-group">
-                        <label>Description</label>
+                        <label htmlFor='description'>Description</label>
                         <textarea
+                            id="description"
                             name="description"
                             placeholder="Add more details about this task..."
                             value={formData.description}
@@ -140,8 +141,8 @@ export function CreateTaskPage() {
                     </div>
 
                     <div className="create-actions">
-                        <button type="button" className="cancel-btn" onClick={() => navigate('/')}>Cancel</button>
-                        <button type="submit" className="submit-btn">Create Task</button>
+                        <button type="button" className="cancel-btn" data-testid="cancel-btn" onClick={() => navigate('/')}>Cancel</button>
+                        <button type="submit" className="submit-btn" data-testid="submit-btn">Create Task</button>
                     </div>
                 </form>
             </div>

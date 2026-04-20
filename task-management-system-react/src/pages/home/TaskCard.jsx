@@ -6,7 +6,7 @@ export function TaskCard({task}) {
     const navigate = useNavigate();
 
     return (
-        <div className="task-card" 
+        <div className="task-card" data-testid="task-card"
         onClick={() => {
             sessionStorage.setItem("scrollPosition", window.scrollY);
             navigate(`/tasks/${task.taskId}`);

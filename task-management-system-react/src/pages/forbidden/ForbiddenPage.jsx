@@ -1,9 +1,9 @@
 import { useContext } from "react";
 import { AuthContext } from "react-oauth2-code-pkce";
-import './UnauthorizedPage.css';
+import './ForbiddenPage.css';
 import { useNavigate } from "react-router-dom";
 
-export function UnauthorizedPage() {
+export function ForbiddenPage() {
     const navigate = useNavigate();
     const { logOut, tokenData } = useContext(AuthContext);
 
@@ -13,10 +13,10 @@ export function UnauthorizedPage() {
 
     return (
         <>
-            <title>401 Unauthorized</title>
-            <div className="unauthorized-container">
-                <h1 className="unauthorized-title">401 Unauthorized</h1>
-                <p className="unauthorized-message">You do not have permission to access this website.</p>
+            <title>403 Forbidden</title>
+            <div className="forbidden-container" data-testid="forbidden-container">
+                <h1 className="forbidden-title">403 Forbidden</h1>
+                <p className="forbidden-message">You do not have permission to access this website.</p>
 
                 {!tokenData ? (
                     <button onClick={handleLogin}>

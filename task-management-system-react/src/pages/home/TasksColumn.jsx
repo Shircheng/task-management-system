@@ -3,7 +3,7 @@ import { TaskCard } from './TaskCard';
 export function TasksColumn({ config, tasks }){
     const colTasks = tasks.filter((t) => t.status === config.status);
     return (
-    <div className='tasks-col'>
+    <div className='tasks-col' data-testid={`column-${config.status}`}>
         <div className='task-col-header' 
         style={{"--task-col-header-bg-color": config.labelBg}}>
             <span className='task-col-header-label'>{config.label}</span>

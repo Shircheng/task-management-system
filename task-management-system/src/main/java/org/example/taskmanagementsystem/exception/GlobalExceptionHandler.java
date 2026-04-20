@@ -131,6 +131,4 @@ public class GlobalExceptionHandler {
 
         return ResponseEntity.status(status).body(body);
     }
-
-    // TODO: kafka exception, keycloak exception
 }

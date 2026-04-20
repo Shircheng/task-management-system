@@ -157,7 +157,7 @@ export function TaskDetailsPage() {
     const statusBadgeColor = status ? status.labelBg : "#ffffff";
 
     return (
-        <div className="task-details-page">
+        <div className="task-details-page" data-testid="task-details-page">
             <div className="details-container">
                 <div className="details-header">
                     <button className="back-btn" onClick={() => navigate('/')}>← Back</button>

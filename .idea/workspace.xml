@@ -6,20 +6,27 @@
   <component name="ChangeListManager">
     <list default="true" id="bde5de3d-5805-4c9f-9d4e-3f5890f8ad22" name="Changes" comment="- backend security integration (Keycloak)&#10;- add attributes: createdBy, updatedBy&#10;- 401 and 403 error handling&#10;- backend integration test (authentication, role-based authorization, ownership validation, secured controller behaviour)&#10;- preconfigured Keycloak using realm import">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/task-management-system-react/eslint.config.js" beforeDir="false" afterPath="$PROJECT_DIR$/task-management-system-react/eslint.config.js" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/task-management-system-react/package-lock.json" beforeDir="false" afterPath="$PROJECT_DIR$/task-management-system-react/package-lock.json" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/task-management-system-react/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/task-management-system-react/package.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/task-management-system-react/src/App.css" beforeDir="false" afterPath="$PROJECT_DIR$/task-management-system-react/src/App.css" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/task-management-system-react/src/App.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/task-management-system-react/src/App.jsx" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/task-management-system-react/src/auth/ProtectedRoute.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/task-management-system-react/src/auth/ProtectedRoute.jsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/task-management-system-react/src/components/Header.css" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/task-management-system-react/src/components/Header.jsx" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/task-management-system-react/src/layouts/AppLayout.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/task-management-system-react/src/layouts/AppLayout.jsx" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/task-management-system-react/src/pages/createTask/CreateTaskPage.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/task-management-system-react/src/pages/createTask/CreateTaskPage.jsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/task-management-system-react/src/pages/home/HomePage.css" beforeDir="false" afterPath="$PROJECT_DIR$/task-management-system-react/src/pages/home/HomePage.css" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/task-management-system-react/src/pages/home/HomePage.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/task-management-system-react/src/pages/home/HomePage.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/task-management-system-react/src/pages/home/TaskCard.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/task-management-system-react/src/pages/home/TaskCard.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/task-management-system-react/src/pages/home/TasksColumn.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/task-management-system-react/src/pages/home/TasksColumn.jsx" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/task-management-system-react/src/pages/taskDetails/TaskDetailsPage.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/task-management-system-react/src/pages/taskDetails/TaskDetailsPage.jsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/task-management-system/src/main/java/org/example/taskmanagementsystem/dto/CreateTaskRequest.java" beforeDir="false" afterPath="$PROJECT_DIR$/task-management-system/src/main/java/org/example/taskmanagementsystem/dto/CreateTaskRequest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/task-management-system/src/main/java/org/example/taskmanagementsystem/dto/UpdateTaskRequest.java" beforeDir="false" afterPath="$PROJECT_DIR$/task-management-system/src/main/java/org/example/taskmanagementsystem/dto/UpdateTaskRequest.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/task-management-system-react/src/pages/unauthorizedPage/UnauthorizedPage.css" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/task-management-system-react/src/pages/unauthorizedPage/UnauthorizedPage.jsx" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/task-management-system-react/vite.config.js" beforeDir="false" afterPath="$PROJECT_DIR$/task-management-system-react/vite.config.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/task-management-system/docker-compose.yml" beforeDir="false" afterPath="$PROJECT_DIR$/task-management-system/docker-compose.yml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/task-management-system/keycloak/import/realm-export.json" beforeDir="false" afterPath="$PROJECT_DIR$/task-management-system/keycloak/import/realm-export.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/task-management-system/src/main/java/org/example/taskmanagementsystem/exception/GlobalExceptionHandler.java" beforeDir="false" afterPath="$PROJECT_DIR$/task-management-system/src/main/java/org/example/taskmanagementsystem/exception/GlobalExceptionHandler.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/task-management-system/src/main/java/org/example/taskmanagementsystem/security/KeycloakJwtAuthenticationConverter.java" beforeDir="false" afterPath="$PROJECT_DIR$/task-management-system/src/main/java/org/example/taskmanagementsystem/security/KeycloakJwtAuthenticationConverter.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/task-management-system/src/main/java/org/example/taskmanagementsystem/security/SecurityConfig.java" beforeDir="false" afterPath="$PROJECT_DIR$/task-management-system/src/main/java/org/example/taskmanagementsystem/security/SecurityConfig.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/task-management-system/src/main/java/org/example/taskmanagementsystem/service/impl/TaskServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/task-management-system/src/main/java/org/example/taskmanagementsystem/service/impl/TaskServiceImpl.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/task-management-system/src/main/resources/application.properties" beforeDir="false" afterPath="$PROJECT_DIR$/task-management-system/src/main/resources/application.properties" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/task-management-system/src/test/java/org/example/taskmanagementsystem/SecurityIntegrationTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/task-management-system/src/test/java/org/example/taskmanagementsystem/SecurityIntegrationTest.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -90,7 +97,7 @@
     &quot;git-widget-placeholder&quot;: &quot;task-management-system-keycloak&quot;,
     &quot;ignore.virus.scanning.warn.message&quot;: &quot;true&quot;,
     &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
-    &quot;last_opened_file_path&quot;: &quot;C:/Users/sng/task-management-system&quot;,
+    &quot;last_opened_file_path&quot;: &quot;C:/Users/sng/task-management-system/task-management-system/keycloak/import&quot;,
     &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
     &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
     &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
@@ -117,7 +124,7 @@
       <command value="mvn clean package" />
     </option>
   </component>
-  <component name="RunManager" selected="JUnit.All in task-management-system">
+  <component name="RunManager" selected="JUnit.SecurityIntegrationTest">
     <configuration name="TaskManagementSystemApplication" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
       <option name="MAIN_CLASS_NAME" value="org.example.taskmanagementsystem.TaskManagementSystemApplication" />
       <module name="task-management-system" />
@@ -163,8 +170,8 @@
     </configuration>
     <recent_temporary>
       <list>
-        <item itemvalue="JUnit.All in task-management-system" />
         <item itemvalue="JUnit.SecurityIntegrationTest" />
+        <item itemvalue="JUnit.All in task-management-system" />
         <item itemvalue="Application.TaskManagementSystemApplication" />
       </list>
     </recent_temporary>
@@ -210,7 +217,9 @@
       <workItem from="1776215407145" duration="10829000" />
       <workItem from="1776302355647" duration="7939000" />
       <workItem from="1776396523689" duration="10076000" />
-      <workItem from="1776499540277" duration="3119000" />
+      <workItem from="1776499540277" duration="5582000" />
+      <workItem from="1776583020029" duration="13057000" />
+      <workItem from="1776646758790" duration="16310000" />
     </task>
     <task id="LOCAL-00001" summary="exception handling logging">
       <option name="closed" value="true" />

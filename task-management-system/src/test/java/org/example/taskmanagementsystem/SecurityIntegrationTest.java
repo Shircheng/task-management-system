@@ -14,7 +14,6 @@ import org.springframework.security.test.web.reactive.server.SecurityMockServerC
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.reactive.server.WebTestClient;
 
-import java.time.Duration;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Map;
@@ -76,6 +75,14 @@ public class SecurityIntegrationTest {
                 .authorities(new SimpleGrantedAuthority("ROLE_USER"));
     }
 
+    private SecurityMockServerConfigurers.JwtMutator asUser3() {
+        return mockJwt()
+                .jwt(jwt -> jwt
+                        .claim("sub", "nsc")
+                        .claim("preferred_username", "nsc")
+                );
+    }
+
     private SecurityMockServerConfigurers.JwtMutator asAdmin() {
         return mockJwt()
                 .jwt(jwt -> jwt
@@ -96,7 +103,16 @@ public class SecurityIntegrationTest {
     }
 
     @Test
-    void givenAuthenticatedUser_whenGetAllTasks_thenReturns200Ok() {
+    void givenAuthenticatedUserWithoutRole_whenGetAllTasks_thenReturns403Forbidden() {
+        webTestClient
+                .mutateWith(asUser3()) // no authorities
+                .get().uri("/api/tasks")
+                .exchange()
+                .expectStatus().isForbidden();
+    }
+
+    @Test
+    void givenAuthenticatedUserWithUserRole_whenGetAllTasks_thenReturns200Ok() {
         webTestClient
                 .mutateWith(asUser1())
                 .get().uri("/api/tasks")
@@ -105,7 +121,16 @@ public class SecurityIntegrationTest {
     }
 
     @Test
-    void givenAuthenticatedUser_whenCreateTask_thenReturns202Accepted() {
+    void givenAuthenticatedUserWithAdminRole_whenGetAllTasks_thenReturns200Ok() {
+        webTestClient
+                .mutateWith(asAdmin())
+                .get().uri("/api/tasks")
+                .exchange()
+                .expectStatus().isOk();
+    }
+
+    @Test
+    void givenAuthenticatedUserWithUserRole_whenCreateTask_thenReturns202Accepted() {
         String newTaskJson = """
                 {
                   "title": "Prepare internship report",
@@ -125,7 +150,7 @@ public class SecurityIntegrationTest {
     }
 
     @Test
-    void givenAuthenticatedUser_whenUserGetTheirOwnTask_thenReturns200Ok() {
+    void givenAuthenticatedUserWithUserRole_whenUserGetTheirOwnTask_thenReturns200Ok() {
         // Assume TASK-0001 was created by user1.
         // We log in as user1 and attempt to get the task details.
         webTestClient
@@ -136,7 +161,7 @@ public class SecurityIntegrationTest {
     }
 
     @Test
-    void givenAuthenticatedUser_whenUserDeleteAnotherUsersTask_thenReturns403Forbidden() {
+    void givenAuthenticatedUserWithUserRole_whenUserDeleteAnotherUsersTask_thenReturns403Forbidden() {
         // Assume TASK-0001 was created by user1.
         // We log in as user2 and attempt to delete it.
         webTestClient
@@ -147,7 +172,7 @@ public class SecurityIntegrationTest {
     }
 
     @Test
-    void givenAuthenticatedUser_whenAdminDeleteAnyTask_thenReturns202Accepted() {
+    void givenAuthenticatedUserWithAdminRole_whenAdminDeleteAnyTask_thenReturns202Accepted() {
         // We log in as admin1 and attempt to delete it.
         webTestClient
                 .mutateWith(asAdmin())
@@ -157,7 +182,17 @@ public class SecurityIntegrationTest {
     }
 
     @Test
-    void givenAuthenticatedUser_whenUserEditTheirOwnTask_thenReturns202Accepted() {
+    void givenAuthenticatedUserWithoutRole_whenUserDeleteAnyTask_thenReturns403Forbidden() {
+        // We log in as user3 and attempt to delete it.
+        webTestClient
+                .mutateWith(asUser3())
+                .delete().uri("/api/tasks/TASK-0001")
+                .exchange()
+                .expectStatus().isForbidden();
+    }
+
+    @Test
+    void givenAuthenticatedUserWithUserRole_whenUserEditTheirOwnTask_thenReturns202Accepted() {
         String updateJson = """
                 {
                   "title": "Updated Title",
@@ -175,7 +210,7 @@ public class SecurityIntegrationTest {
     }
 
     @Test
-    void givenAuthenticatedUser_whenUserEditAnotherUsersTask_thenReturns403Forbidden() {
+    void givenAuthenticatedUserWithUserRole_whenUserEditAnotherUsersTask_thenReturns403Forbidden() {
         String updateJson = """
                 {
                   "title": "Updated Title",

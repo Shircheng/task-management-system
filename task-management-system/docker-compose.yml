@@ -26,6 +26,7 @@ services:
       - "8443:8080"
     volumes:
       - ./keycloak/import:/opt/keycloak/data/import
+      - keycloak-data:/opt/keycloak/data
     networks:
       - task-network
 
@@ -76,9 +77,21 @@ services:
     networks:
       - task-network
 
+  react-app:
+    build:
+      context: ../task-management-system-react
+      dockerfile: Dockerfile
+    ports:
+      - "5173:80"
+    volumes: 
+      - ../task-management-system-react/nginx.conf:/etc/nginx/conf.d/default.conf
+    networks:
+      - task-network
+
 networks:
   task-network:
     driver: bridge
 
 volumes:
   mongo-data:
+  keycloak-data:

@@ -73,10 +73,11 @@ export function HomePage() {
         );
 
         return (
-            <div className="home-page-body">
+            <div className="home-page-body" data-testid="home-page-body">
                 <div className="dashboard-row">
                     <h1 className="dashboard">Dashboard</h1>
-                    <button className='create-task-btn' onClick={() => navigate('/create-task')}>
+                    <button className='create-task-btn' data-testid='create-task-btn' 
+                        onClick={() => navigate('/create-task')}>
                         + Create Task
                     </button>
                 </div>
@@ -97,7 +98,7 @@ export function HomePage() {
     };
 
     return (
-        <div className="home-page">
+        <div className="home-page" data-testid='home-page'>
             {renderContent()}
         </div>
     );

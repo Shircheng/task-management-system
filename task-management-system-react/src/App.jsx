@@ -5,7 +5,7 @@ import { HomePage } from './pages/home/HomePage';
 import { CreateTaskPage } from './pages/createTask/CreateTaskPage';
 import { NotFoundPage } from './pages/notFoundPage/NotFoundPage';
 import { TaskDetailsPage } from './pages/taskDetails/TaskDetailsPage';
-import { UnauthorizedPage } from './pages/unauthorizedPage/UnauthorizedPage';
+import { ForbiddenPage } from './pages/forbidden/ForbiddenPage';
 import { AppLayout } from './layouts/AppLayout';
 import { ProtectedRoute } from './auth/ProtectedRoute';
 
@@ -16,7 +16,7 @@ function App() {
 
       <BrowserRouter>
         <Routes>
-          <Route path="/unauthorized" element={<UnauthorizedPage />} />
+          <Route path="/forbidden" element={<ForbiddenPage />} />
 
           <Route element={<ProtectedRoute/>}>
             <Route element={<AppLayout />}>
