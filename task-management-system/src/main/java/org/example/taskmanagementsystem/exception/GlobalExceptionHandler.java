@@ -24,12 +24,14 @@ public class GlobalExceptionHandler {
     public ResponseEntity<Map<String, Object>> handleValidationExceptions(
             WebExchangeBindException ex, ServerWebExchange request) {
 
-        log.error("Validation error at {} : {}", request.getRequest().getPath().value(), ex.getMessage());
+        String path = request.getRequest().getPath().value();
 
         Map<String, String> errors = new HashMap<>();
         ex.getBindingResult()
                 .getFieldErrors()
                 .forEach(error -> errors.putIfAbsent(error.getField(), error.getDefaultMessage()));
+
+        log.error("Validation failed at [{}] — {} error(s): {}", path, errors.size(), errors);
 
         return buildResponseWithErrors(HttpStatus.BAD_REQUEST, "Validation failed", errors, request.getRequest().getPath().value());
     }
@@ -38,8 +40,7 @@ public class GlobalExceptionHandler {
     public ResponseEntity<Map<String, Object>> handleInvalidEnum(
             ServerWebInputException ex, ServerWebExchange request) {
 
-        log.error("Invalid request body at {} : {}", request.getRequest().getPath().value(), ex.getMessage());
-
+        String path = request.getRequest().getPath().value();
         String message = "Invalid request body";
 
         Throwable cause = ex.getCause();
@@ -67,6 +68,8 @@ public class GlobalExceptionHandler {
             }
             cause = cause.getCause();
         }
+
+        log.error("Invalid request body at [{}] — {}", path, message);
 
         return buildResponse(HttpStatus.BAD_REQUEST, message, request.getRequest().getPath().value());
     }

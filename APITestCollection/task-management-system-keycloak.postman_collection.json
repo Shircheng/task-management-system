@@ -1,10 +1,10 @@
 {
   "info": {
-    "_postman_id": "ce6cf4b5-8bda-4a71-b4f8-4cc4188dc265",
-    "name": "task-management-system",
+    "_postman_id": "fc3d8298-a432-469e-ad7c-5c7fe5d78742",
+    "name": "task-management-system-keycloak",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
     "_exporter_id": "52609347",
-    "_collection_link": "https://go.postman.co/collection/52609347-ce6cf4b5-8bda-4a71-b4f8-4cc4188dc265?source=collection_link"
+    "_collection_link": "https://go.postman.co/collection/52609347-fc3d8298-a432-469e-ad7c-5c7fe5d78742?source=collection_link"
   },
   "item": [
     {
@@ -14,7 +14,7 @@
         "header": [],
         "body": {
           "mode": "raw",
-          "raw": "{\r\n    \"title\": \"Prepare internship report\",\r\n    \"description\": \"Complete weekly internship summary\",\r\n    \"priority\": \"HIGH\",\r\n    \"dueDate\": \"2026-03-16\"\r\n}",
+          "raw": "{\r\n    \"title\": \"Prepare internship report\",\r\n    \"description\": \"Complete weekly internship summary\",\r\n    \"priority\": \"HIGH\",\r\n    \"dueDate\": \"2026-03-31\"\r\n}",
           "options": {
             "raw": {
               "language": "json"
@@ -119,7 +119,7 @@
         "header": [],
         "body": {
           "mode": "raw",
-          "raw": "{\r\n    \"status\": \"COMPLETED\"\r\n}",
+          "raw": "{\r\n    \"status\": \"IN_PROGRESS\"\r\n}",
           "options": {
             "raw": {
               "language": "json"
@@ -167,6 +167,48 @@
         }
       },
       "response": []
+    },
+    {
+      "name": "Get Access Token",
+      "request": {
+        "method": "GET",
+        "header": []
+      },
+      "response": []
+    }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "eyJhbGciOiJSUzI1NiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICJJNFREdjZ1RFFCaVhUUklIcnl0czVuajdnR2VLYjA4ZzBJUllvaGIzR2FZIn0.eyJleHAiOjE3NzY2ODA1MTYsImlhdCI6MTc3NjY3ODcxNiwianRpIjoib25ydHJvOmVkZjcwMzViLTI1NTYtNmRmYi1mMjc0LTdmNThhMDIyOTRiNCIsImlzcyI6Imh0dHA6Ly9sb2NhbGhvc3Q6ODQ0My9yZWFsbXMvaW50ZXJuc2hpcC10YXNrLXJlYWxtIiwiYXVkIjoiYWNjb3VudCIsInN1YiI6IjA0YWZkMDZhLWZmODAtNDEzNC04NmE1LTcwZGM2ZGUyMTExZCIsInR5cCI6IkJlYXJlciIsImF6cCI6InRhc2stYmFja2VuZCIsInNpZCI6IlpNTjZ2LUVSV2RWLS03UDR0T3VKSjRNSSIsImFjciI6IjEiLCJhbGxvd2VkLW9yaWdpbnMiOlsiLyoiXSwicmVhbG1fYWNjZXNzIjp7InJvbGVzIjpbImRlZmF1bHQtcm9sZXMtdGFzay1tYW5hZ2VtZW50LXN5c3RlbS1yZWFsbSIsIm9mZmxpbmVfYWNjZXNzIiwidW1hX2F1dGhvcml6YXRpb24iLCJBRE1JTiJdfSwicmVzb3VyY2VfYWNjZXNzIjp7ImFjY291bnQiOnsicm9sZXMiOlsibWFuYWdlLWFjY291bnQiLCJtYW5hZ2UtYWNjb3VudC1saW5rcyIsInZpZXctcHJvZmlsZSJdfX0sInNjb3BlIjoicHJvZmlsZSBlbWFpbCIsImVtYWlsX3ZlcmlmaWVkIjpmYWxzZSwibmFtZSI6ImFkbWluX2ZpcnN0IGFkbWluX2xhc3QiLCJwcmVmZXJyZWRfdXNlcm5hbWUiOiJhZG1pbiIsImdpdmVuX25hbWUiOiJhZG1pbl9maXJzdCIsImZhbWlseV9uYW1lIjoiYWRtaW5fbGFzdCIsImVtYWlsIjoiYWRtaW5AZW1haWwuY29tIn0.jKvz1TB8wyBuZUkYRfcK4i5sYfOayX1KZZOrkNALfLGWsC7ObNkSCCDkchlOqGgtmrq9iFaMxKjchz0D_42NYIV9uGkUwrSwuYQrj9t-AffXqmzpnsRckaIzvsjORRsDqkyd50HIps7mJ8q2P1vH7ndUoeUdny47k0zVTSafUadkrNZGaX2M9ZmXWLvQL0hSWRxl1SEDsnL4njYudXYr5_Abwo0C-On_CR5zPnYAMVeiuuzEn8wBfAsGg9FzVX06iiyb1xAnZjNbMwVSbFdtY7G87cakSFuM1G822Cm3mjJesAHVH_qwOuWEGzlzQe5ciqadazj9N6XokjXkmJc06A",
+        "type": "string"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
     }
   ]
 }
