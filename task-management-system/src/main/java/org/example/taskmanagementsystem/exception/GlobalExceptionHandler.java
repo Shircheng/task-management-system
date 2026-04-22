@@ -6,6 +6,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.bind.support.WebExchangeBindException;
+import org.springframework.web.server.ResponseStatusException;
 import org.springframework.web.server.ServerWebExchange;
 import org.springframework.web.server.ServerWebInputException;
 import tools.jackson.databind.exc.InvalidFormatException;
@@ -23,12 +24,14 @@ public class GlobalExceptionHandler {
     public ResponseEntity<Map<String, Object>> handleValidationExceptions(
             WebExchangeBindException ex, ServerWebExchange request) {
 
-        log.error("Validation error at {} : {}", request.getRequest().getPath().value(), ex.getMessage());
+        String path = request.getRequest().getPath().value();
 
         Map<String, String> errors = new HashMap<>();
         ex.getBindingResult()
                 .getFieldErrors()
                 .forEach(error -> errors.putIfAbsent(error.getField(), error.getDefaultMessage()));
+
+        log.error("Validation failed at [{}] — {} error(s): {}", path, errors.size(), errors);
 
         return buildResponseWithErrors(HttpStatus.BAD_REQUEST, "Validation failed", errors, request.getRequest().getPath().value());
     }
@@ -37,8 +40,7 @@ public class GlobalExceptionHandler {
     public ResponseEntity<Map<String, Object>> handleInvalidEnum(
             ServerWebInputException ex, ServerWebExchange request) {
 
-        log.error("Invalid request body at {} : {}", request.getRequest().getPath().value(), ex.getMessage());
-
+        String path = request.getRequest().getPath().value();
         String message = "Invalid request body";
 
         Throwable cause = ex.getCause();
@@ -67,7 +69,29 @@ public class GlobalExceptionHandler {
             cause = cause.getCause();
         }
 
+        log.error("Invalid request body at [{}] — {}", path, message);
+
         return buildResponse(HttpStatus.BAD_REQUEST, message, request.getRequest().getPath().value());
+    }
+
+    @ExceptionHandler(ResponseStatusException.class)
+    public ResponseEntity<Map<String, Object>> handleResponseStatusException(
+            ResponseStatusException ex, ServerWebExchange request) {
+        String path = request.getRequest().getPath().value();
+        HttpStatus status = HttpStatus.valueOf(ex.getStatusCode().value());
+
+        String message = ex.getReason() != null ? ex.getReason() : "An error occurred";
+
+        // Custom logging based on the status code
+        if (status == HttpStatus.FORBIDDEN) {
+            log.warn("Forbidden access attempt at {}: {}", path, message);
+        } else if (status == HttpStatus.UNAUTHORIZED) {
+            log.warn("Unauthorized access attempt at {}: {}", path, message);
+        } else {
+            log.error("Response status exception at {}: {}", path, message);
+        }
+
+        return buildResponse(status, message, path);
     }
 
     @ExceptionHandler(TaskNotFoundException.class)

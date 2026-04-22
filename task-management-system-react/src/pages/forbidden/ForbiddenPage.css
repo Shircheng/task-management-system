@@ -1,0 +1,41 @@
+.forbidden-container {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: #f3f4f6;
+    text-align: center;
+    font-family: 'Inter', sans-serif;
+}
+
+.forbidden-title {
+    font-size: 45px;
+    font-weight: 800;
+    color: #ef4444;
+    margin: 0;
+}
+
+.forbidden-message {
+    font-size: 16px;
+    color: #374151;
+    margin-top: 10px;
+    margin-bottom: 20px;
+}
+
+.forbidden-container button {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.forbidden-container button:hover {
+    background: #1d4ed8;
+    transform: translateY(-1px);
+}

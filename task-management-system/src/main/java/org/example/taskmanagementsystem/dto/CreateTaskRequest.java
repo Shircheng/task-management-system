@@ -20,7 +20,6 @@ public class CreateTaskRequest {
     private String title;
 
     @NotBlank(message = "Description must not be empty")
-    @Pattern(regexp = "^[a-zA-Z0-9][a-zA-Z0-9 ]*$", message = "Description must be alphanumeric")
     private String description;
 
     @NotNull(message = "Priority must not be empty")
